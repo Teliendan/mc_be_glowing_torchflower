@@ -9,7 +9,7 @@ Torchflowers glow with light level 14, as bright as a torch, as if their bloom w
 - **Placing:** a torchflower you place glows at once.
 - **Growing:** torchflower seeds grow as normal, and the mature flower glows.
 - **Flowers already in your world:** the first time you join a world with the add-on, it lights the torchflowers around you once, automatically.
-- **Sweep:** to light flowers farther away, stand near them and run the chat command `/scriptevent torchlight:sweep`. It covers 32 blocks around you, and 16 up and down.
+- **Torchflower Kindler:** some flowers stay unlit: ones in your world before the add-on, ones grown from seeds a farmer villager planted, ones placed by commands or structures. Use the Kindler and every unlit torchflower within 16 blocks of you lights up, even behind glass or walls. Growing crops in range glow once they are grown. You get one the first time you join a world, and you can craft more from a torchflower above a stick. A world setting (edit world, then the add-on's settings) switches the use effect between a ring on the ground (default) and a bubble that shows the reach up and down.
 - **Still a torchflower:** breaking a glowing flower drops a normal torchflower. Dye, suspicious stew, composting, sniffer drops and trading stay vanilla.
 - **Vanilla rules:** the flower grows on the same soils as before, pops when its soil is removed or moved by a piston, pops in water and burns in lava.
 - **Vibrant Visuals:** with Vibrant Visuals on, the flame-coloured petals of the glowing torchflower shine like a torch.
@@ -23,13 +23,11 @@ Torchflowers glow with light level 14, as bright as a torch, as if their bloom w
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
-Requirements: tested on Minecraft Bedrock 1.26.63. No experimental toggles are needed. It works on its own and needs none of my other add-ons.
+Requirements: tested on Minecraft Bedrock 1.26.65. No experimental toggles are needed. It works on its own and needs none of my other add-ons.
 
 ## Known issues
 
 - A torchflower in a flower pot does not glow.
-- The first-time setup lights only the flowers around you. Flowers in distant bases stay unlit until you run the sweep near them.
-- If a farmer villager plants torchflower seeds (only possible when a player gives them seeds), the grown flower stays unlit until you run the sweep nearby.
 - Bees do not take nectar from a glowing torchflower.
 - On a large torchflower farm, a grown crop can take a few seconds to start glowing.
 

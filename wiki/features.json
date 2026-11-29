@@ -24,7 +24,7 @@
       "evidence": [
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "7b1acc73730a1ecbe4a11edafd0a8fdab6fa39c69d6d179649042f03a7da567c"
+          "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
         },
         {
           "path": "torchlight_bp/blocks/torchflower.json",
@@ -32,7 +32,7 @@
         },
         {
           "path": "torchlight_bp/scripts/main.js",
-          "sha256": "6ce52af08584b2a8179a4421888f4922156c61e4f17a8303c9fcdce4678275a6"
+          "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
         },
         {
           "path": "torchlight_bp/scripts/messages.js",
@@ -45,6 +45,49 @@
         {
           "path": "torchlight_bp/scripts/support_motion_service.js",
           "sha256": "0b855c0a28bd5d2ed46fee6c010a507223e4f034768604d6f1b076ce97a20bfa"
+        }
+      ]
+    },
+    {
+      "id": "torchlight:torchflower_kindler",
+      "slug": "torchflower-kindler",
+      "name": "Torchflower Kindler",
+      "kind": "item",
+      "aliases": [],
+      "nativeIds": [
+        "torchlight:torchflower_kindler"
+      ],
+      "obtaining": [
+        {
+          "id": "torchlight:torchflower_kindler/obtain",
+          "kind": "crafting",
+          "text": "Craft it at a crafting table: a Torchflower above a Stick.",
+          "related": []
+        },
+        {
+          "id": "torchlight:torchflower_kindler/gift",
+          "kind": "gift",
+          "text": "Every player gets one the first time they join a world with this add-on, including players who join later.",
+          "related": []
+        }
+      ],
+      "relations": [],
+      "evidence": [
+        {
+          "path": "docs/VANILLA_PARITY.md",
+          "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+        },
+        {
+          "path": "torchlight_bp/items/torchflower_kindler.json",
+          "sha256": "f617d3a34e6e75bf1bd81b10f56c685817ed57898a82cf17d6b6aba5146d1c99"
+        },
+        {
+          "path": "torchlight_bp/scripts/main.js",
+          "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+        },
+        {
+          "path": "torchlight_bp/recipes/torchflower_kindler.json",
+          "sha256": "a901b0d88ca7fda4beed3406608de15eed0476481d2694105306e3ace1917956"
         }
       ]
     }

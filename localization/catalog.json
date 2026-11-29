@@ -123,6 +123,60 @@
               "status": "ai-draft"
             }
           }
+        },
+        "torchlight.settings.kindler_bubble": {
+          "source": "Torchflower Kindler: show the reach as a bubble",
+          "context": {
+            "meaning": "Label of a world setting for the Torchflower Kindler item. On shows its use effect as a sphere (bubble) that reveals the reach up and down; off shows a flat ring on the ground. Torchflower Kindler is the item name.",
+            "location": "torchlight_bp: pack settings screen (edit world, the add-on's settings)",
+            "trigger": "Opening the add-on's settings",
+            "tone": "Clear concise UI",
+            "grammar": "Toggle label, an instruction. On = bubble; off (default) = flat ring, which the label does not need to name.",
+            "constraints": "Use the item's translated name for Torchflower Kindler. Keep it short enough for a toggle label. No player gender assumptions."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Rozsvěcovač květin: zobrazit dosah jako bublinu",
+              "status": "ai-draft",
+              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+            },
+            "es_ES": {
+              "text": "Avivador de flores: mostrar el alcance como una burbuja",
+              "status": "ai-draft",
+              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+            },
+            "es_MX": {
+              "text": "Avivador de flores: mostrar el alcance como una burbuja",
+              "status": "ai-draft",
+              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+            },
+            "pt_PT": {
+              "text": "Iluminador de flores: mostrar o alcance como uma bolha",
+              "status": "ai-draft",
+              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+            },
+            "pt_BR": {
+              "text": "Iluminador de flores: mostrar o alcance como uma bolha",
+              "status": "ai-draft",
+              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+            },
+            "de_DE": {
+              "text": "Blumenerleuchter: Reichweite als Kugel anzeigen",
+              "status": "ai-draft",
+              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+            },
+            "fr_FR": {
+              "text": "Illuminateur de fleurs : afficher la portée en bulle",
+              "status": "ai-draft",
+              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+            },
+            "pl_PL": {
+              "text": "Rozświetlacz kwiatów: pokaż zasięg jako bańkę",
+              "status": "ai-draft",
+              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+            }
+          }
         }
       }
     },
@@ -179,63 +233,6 @@
             "pl_PL": {
               "text": "Etlingera wyniosła",
               "based_on": "7ff251ce8ef04ef4fb343fd54455395779d7003d95c1292ed3d8ed29c62ca198",
-              "status": "ai-draft"
-            }
-          }
-        },
-        "torchlight.message.sweep.busy": {
-          "source": "§cA sweep is already running.",
-          "context": {
-            "meaning": "Torchflower conversion scan already running; another scan is not started.",
-            "location": "torchlight_rp: chat or action bar",
-            "trigger": "Torchflower conversion scan already running; another scan is not started.",
-            "tone": "Clear Minecraft UI",
-            "grammar": "Complete sentence; address the player without assuming gender.",
-            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender.",
-            "source_paths": [
-              "torchlight_bp/scripts/main.js"
-            ]
-          },
-          "placeholders": [],
-          "translations": {
-            "cs_CZ": {
-              "text": "§cProhledávání už běží.",
-              "based_on": "178842a3803170e8bb93afb6bbc55ca2072bb62f4f47c6719de3f033aa599a69",
-              "status": "ai-draft"
-            },
-            "es_ES": {
-              "text": "§cYa hay una búsqueda en curso.",
-              "based_on": "178842a3803170e8bb93afb6bbc55ca2072bb62f4f47c6719de3f033aa599a69",
-              "status": "ai-draft"
-            },
-            "es_MX": {
-              "text": "§cYa hay una búsqueda en curso.",
-              "based_on": "178842a3803170e8bb93afb6bbc55ca2072bb62f4f47c6719de3f033aa599a69",
-              "status": "ai-draft"
-            },
-            "pt_PT": {
-              "text": "§cJá há uma pesquisa em curso.",
-              "based_on": "178842a3803170e8bb93afb6bbc55ca2072bb62f4f47c6719de3f033aa599a69",
-              "status": "ai-draft"
-            },
-            "pt_BR": {
-              "text": "§cJá há uma busca em andamento.",
-              "based_on": "178842a3803170e8bb93afb6bbc55ca2072bb62f4f47c6719de3f033aa599a69",
-              "status": "ai-draft"
-            },
-            "de_DE": {
-              "text": "§cEine Suche läuft bereits.",
-              "based_on": "178842a3803170e8bb93afb6bbc55ca2072bb62f4f47c6719de3f033aa599a69",
-              "status": "ai-draft"
-            },
-            "fr_FR": {
-              "text": "§cUne recherche est déjà en cours.",
-              "based_on": "178842a3803170e8bb93afb6bbc55ca2072bb62f4f47c6719de3f033aa599a69",
-              "status": "ai-draft"
-            },
-            "pl_PL": {
-              "text": "§cWyszukiwanie już trwa.",
-              "based_on": "178842a3803170e8bb93afb6bbc55ca2072bb62f4f47c6719de3f033aa599a69",
               "status": "ai-draft"
             }
           }
@@ -753,6 +750,246 @@
             "pl_PL": {
               "text": "§7Zapamiętane rosnące etlingery wyniosłe: %s. Zaświecą, gdy dojrzeją.",
               "based_on": "d7558ddce8e91b50deff5f221845da3767fccaa8b4774c375a3b5aa779e7115c",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "item.torchlight:torchflower_kindler": {
+          "source": "Torchflower Kindler",
+          "context": {
+            "meaning": "Name of a hand-held tool that lights unlit torchflowers within 16 blocks of the player, through glass and walls. Something that turns flowers on; not a lighter.",
+            "location": "torchlight_rp: inventory, Creative inventory, hotbar item name",
+            "trigger": "Name of a hand-held tool that lights unlit torchflowers within 16 blocks of the player, through glass and walls. Something that turns flowers on; not a lighter.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve color codes. Use the pinned Bedrock torchflower name where it appears. No player gender assumptions. Do not use a word that means a fire lighter or cigarette lighter.",
+            "source_paths": [
+              "torchlight_bp/scripts/main.js"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Rozsvěcovač květin",
+              "based_on": "2b33eb1d103899752a3420039f4a1b577d0d4d9fe0f50a07a25b87391e000a88",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Avivador de flores",
+              "based_on": "2b33eb1d103899752a3420039f4a1b577d0d4d9fe0f50a07a25b87391e000a88",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Avivador de flores",
+              "based_on": "2b33eb1d103899752a3420039f4a1b577d0d4d9fe0f50a07a25b87391e000a88",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Iluminador de flores",
+              "based_on": "2b33eb1d103899752a3420039f4a1b577d0d4d9fe0f50a07a25b87391e000a88",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Iluminador de flores",
+              "based_on": "2b33eb1d103899752a3420039f4a1b577d0d4d9fe0f50a07a25b87391e000a88",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Blumenerleuchter",
+              "based_on": "2b33eb1d103899752a3420039f4a1b577d0d4d9fe0f50a07a25b87391e000a88",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Illuminateur de fleurs",
+              "based_on": "2b33eb1d103899752a3420039f4a1b577d0d4d9fe0f50a07a25b87391e000a88",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Rozświetlacz kwiatów",
+              "based_on": "2b33eb1d103899752a3420039f4a1b577d0d4d9fe0f50a07a25b87391e000a88",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "torchlight.message.kindler.lit": {
+          "source": "§aTorchflowers lit: %s.",
+          "context": {
+            "meaning": "The Kindler turned unlit torchflowers into glowing ones; the count is how many.",
+            "location": "torchlight_rp: action bar",
+            "trigger": "The Kindler turned unlit torchflowers into glowing ones; the count is how many.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Count label followed by a number; avoid count-dependent plural forms.",
+            "constraints": "Preserve namespace IDs, color codes and the single sequential %s count if present. Use the pinned Bedrock torchflower name. No player gender assumptions. Do not use a word that means a fire lighter or cigarette lighter.",
+            "source_paths": [
+              "torchlight_bp/scripts/main.js"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "count",
+              "meaning": "Number of torchflowers.",
+              "type": "integer"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "§aRozsvícené zázvory okrasné: %s.",
+              "based_on": "5541e39e71d9137a41852458b41e6f65687b293d491c53aa3ebad272d475e27d",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "§aBastones de emperador que ya brillan: %s.",
+              "based_on": "5541e39e71d9137a41852458b41e6f65687b293d491c53aa3ebad272d475e27d",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "§aAnflorchas encendidas: %s.",
+              "based_on": "5541e39e71d9137a41852458b41e6f65687b293d491c53aa3ebad272d475e27d",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "§aFlores-de-Tocha que passaram a brilhar: %s.",
+              "based_on": "5541e39e71d9137a41852458b41e6f65687b293d491c53aa3ebad272d475e27d",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "§aPlantochas que agora brilham: %s.",
+              "based_on": "5541e39e71d9137a41852458b41e6f65687b293d491c53aa3ebad272d475e27d",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "§aFackelblumen zum Leuchten gebracht: %s.",
+              "based_on": "5541e39e71d9137a41852458b41e6f65687b293d491c53aa3ebad272d475e27d",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "§aTorches-fleurs désormais lumineuses : %s.",
+              "based_on": "5541e39e71d9137a41852458b41e6f65687b293d491c53aa3ebad272d475e27d",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "§aEtlingery wyniosłe, które teraz świecą: %s.",
+              "based_on": "5541e39e71d9137a41852458b41e6f65687b293d491c53aa3ebad272d475e27d",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "torchlight.message.kindler.empty": {
+          "source": "§7No unlit torchflowers nearby.",
+          "context": {
+            "meaning": "The Kindler found no unlit torchflower and no growing torchflower within its range.",
+            "location": "torchlight_rp: action bar",
+            "trigger": "The Kindler found no unlit torchflower and no growing torchflower within its range.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Complete short sentence.",
+            "constraints": "Preserve color codes. Use the pinned Bedrock torchflower name where it appears. No player gender assumptions. Do not use a word that means a fire lighter or cigarette lighter.",
+            "source_paths": [
+              "torchlight_bp/scripts/main.js"
+            ]
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "§7V okolí nejsou žádné nerozsvícené zázvory okrasné.",
+              "based_on": "157bfe4fa85f9a32f7fa5339a420ba963e0fafcabcab888a300e340bf4a10b87",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "§7No hay bastones de emperador apagados cerca.",
+              "based_on": "157bfe4fa85f9a32f7fa5339a420ba963e0fafcabcab888a300e340bf4a10b87",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "§7No hay anflorchas apagadas cerca.",
+              "based_on": "157bfe4fa85f9a32f7fa5339a420ba963e0fafcabcab888a300e340bf4a10b87",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "§7Não há Flores-de-Tocha apagadas por perto.",
+              "based_on": "157bfe4fa85f9a32f7fa5339a420ba963e0fafcabcab888a300e340bf4a10b87",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "§7Não há plantochas apagadas por perto.",
+              "based_on": "157bfe4fa85f9a32f7fa5339a420ba963e0fafcabcab888a300e340bf4a10b87",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "§7Keine dunklen Fackelblumen in der Nähe.",
+              "based_on": "157bfe4fa85f9a32f7fa5339a420ba963e0fafcabcab888a300e340bf4a10b87",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "§7Aucune torche-fleur éteinte à proximité.",
+              "based_on": "157bfe4fa85f9a32f7fa5339a420ba963e0fafcabcab888a300e340bf4a10b87",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "§7W pobliżu nie ma nieświecących etlingerów wyniosłych.",
+              "based_on": "157bfe4fa85f9a32f7fa5339a420ba963e0fafcabcab888a300e340bf4a10b87",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "torchlight.message.kindler.crops": {
+          "source": "§7Growing torchflowers that will glow when grown: %s.",
+          "context": {
+            "meaning": "The Kindler found no unlit flower but registered growing torchflower crops; each will glow when it matures.",
+            "location": "torchlight_rp: action bar",
+            "trigger": "The Kindler found no unlit flower but registered growing torchflower crops; each will glow when it matures.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Count label followed by a number; avoid count-dependent plural forms.",
+            "constraints": "Preserve namespace IDs, color codes and the single sequential %s count if present. Use the pinned Bedrock torchflower name. No player gender assumptions. Do not use a word that means a fire lighter or cigarette lighter.",
+            "source_paths": [
+              "torchlight_bp/scripts/main.js"
+            ]
+          },
+          "placeholders": [
+            {
+              "name": "count",
+              "meaning": "Number of torchflowers.",
+              "type": "integer"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "§7Rostoucí zázvory okrasné, které se rozsvítí, až dorostou: %s.",
+              "based_on": "1cd35ec9a7ec5da7f8cef149d952770dc4ab1fa144e914804e5e5c6d0e17875c",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "§7Bastones de emperador en crecimiento que brillarán al madurar: %s.",
+              "based_on": "1cd35ec9a7ec5da7f8cef149d952770dc4ab1fa144e914804e5e5c6d0e17875c",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "§7Anflorchas en crecimiento que brillarán al madurar: %s.",
+              "based_on": "1cd35ec9a7ec5da7f8cef149d952770dc4ab1fa144e914804e5e5c6d0e17875c",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "§7Flores-de-Tocha em crescimento que vão brilhar quando amadurecerem: %s.",
+              "based_on": "1cd35ec9a7ec5da7f8cef149d952770dc4ab1fa144e914804e5e5c6d0e17875c",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "§7Plantochas em crescimento que vão brilhar quando amadurecerem: %s.",
+              "based_on": "1cd35ec9a7ec5da7f8cef149d952770dc4ab1fa144e914804e5e5c6d0e17875c",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "§7Wachsende Fackelblumen, die nach dem Wachsen leuchten: %s.",
+              "based_on": "1cd35ec9a7ec5da7f8cef149d952770dc4ab1fa144e914804e5e5c6d0e17875c",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "§7Torches-fleurs en pousse qui s'illumineront à maturité : %s.",
+              "based_on": "1cd35ec9a7ec5da7f8cef149d952770dc4ab1fa144e914804e5e5c6d0e17875c",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "§7Rosnące etlingery wyniosłe, które zaświecą, gdy dojrzeją: %s.",
+              "based_on": "1cd35ec9a7ec5da7f8cef149d952770dc4ab1fa144e914804e5e5c6d0e17875c",
               "status": "ai-draft"
             }
           }

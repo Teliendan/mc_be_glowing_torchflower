@@ -5,5 +5,12 @@
     "source": "torchlight_rp/textures/blocks/torchflower.png",
     "kind": "texture",
     "alt": "Glowing Torchflower"
+  },
+  {
+    "id": "torchlight:torchflower_kindler/icon",
+    "featureId": "torchlight:torchflower_kindler",
+    "source": "torchlight_rp/textures/items/torchflower_kindler.png",
+    "kind": "item",
+    "alt": "Torchflower Kindler"
   }
 ]

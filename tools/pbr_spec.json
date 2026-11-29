@@ -5,10 +5,76 @@
     "blocks/torchflower": {
       "light": 14,
       "regions": [
-        { "select": {"hue": [330, 50], "sat_min": 0.5, "lum": [110, 255]},
-          "like": "blocks/torchflower", "like_select": {"hue": [330, 50], "sat_min": 0.5},
-          "emissive": {"like": "blocks/torch_on", "like_select": "mers:E>0"} },
-        { "select": "rest", "like": "blocks/torchflower" }
+        {
+          "select": {
+            "hue": [
+              330,
+              50
+            ],
+            "sat_min": 0.5,
+            "lum": [
+              110,
+              255
+            ]
+          },
+          "like": "blocks/torchflower",
+          "like_select": {
+            "hue": [
+              330,
+              50
+            ],
+            "sat_min": 0.5
+          },
+          "emissive": {
+            "like": "blocks/torch_on",
+            "like_select": "mers:E>0"
+          }
+        },
+        {
+          "select": "rest",
+          "like": "blocks/torchflower"
+        }
+      ]
+    },
+    "items/torchflower_kindler": {
+      "regions": [
+        {
+          "select": {
+            "hue": [
+              330,
+              50
+            ],
+            "sat_min": 0.5,
+            "lum": [
+              110,
+              255
+            ]
+          },
+          "like": "blocks/torchflower",
+          "like_select": {
+            "hue": [
+              330,
+              50
+            ],
+            "sat_min": 0.5
+          },
+          "emissive": {
+            "like": "blocks/torch_on",
+            "like_select": "mers:E>0"
+          }
+        },
+        {
+          "select": "rest",
+          "like": "items/stick"
+        }
+      ]
+    },
+    "particle/kindler_spark": {
+      "regions": [
+        {
+          "select": "rest",
+          "like": "items/glowstone_dust"
+        }
       ]
     }
   }

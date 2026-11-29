@@ -1,0 +1,22 @@
+[
+  {
+    "featureId": "torchlight:torchflower_kindler",
+    "details": {
+      "summary": "A hand-held tool that lights the unlit torchflowers around you, even behind glass and walls."
+    },
+    "evidence": [
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+      },
+      {
+        "path": "torchlight_bp/items/torchflower_kindler.json",
+        "sha256": "f617d3a34e6e75bf1bd81b10f56c685817ed57898a82cf17d6b6aba5146d1c99"
+      },
+      {
+        "path": "torchlight_bp/scripts/main.js",
+        "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+      }
+    ]
+  }
+]

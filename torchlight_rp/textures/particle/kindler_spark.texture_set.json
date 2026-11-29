@@ -1,0 +1,7 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "kindler_spark",
+    "metalness_emissive_roughness_subsurface": "kindler_spark_mers"
+  }
+}

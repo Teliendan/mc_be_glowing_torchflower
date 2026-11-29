@@ -1,62 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-
-let serial = 0;
-async function harness(initial = []) {
-    const callbacks = new Map(), subscribeOptions = new Map(), timers = new Map(), cells = new Map(), props = new Map(), jobs = [];
-    props.set("torchlight:pending_crops", JSON.stringify(initial));
-    let ready = false, writes = 0, nextTimer = 0;
-    const events = new Proxy({}, { get: (_, name) => ({ subscribe(fn, options) {
-        subscribeOptions.set(name, options);
-        if (!callbacks.has(name)) callbacks.set(name, []);
-        callbacks.get(name).push(fn);
-    } }) });
-    const fire = (name, event = {}) => { for (const fn of callbacks.get(name) || []) fn(event); };
-    const key = p => `${p.x},${p.y},${p.z}`;
-    const volumeCalls = [], counts = { getBlock: 0, loaded: 0, set: 0 };
-    const dimension = { id: "overworld", heightRange: { min: -64, max: 320 }, getBlock: p => { counts.getBlock++; return cells.get(key(p)); },
-        isChunkLoaded: p => { counts.loaded++; return cells.has(key(p)); },
-        getBlocks(volume, filter, allowUnloaded) {
-            assert.equal(allowUnloaded, true, "sweep tolerates unloaded chunks");
-            const { from, to } = volume;
-            volumeCalls.push({ from, to, filter });
-            const lo = (a, b) => Math.min(a, b), hi = (a, b) => Math.max(a, b), locations = [];
-            for (const b of cells.values()) {
-                const l = b.location;
-                if (l.x >= lo(from.x, to.x) && l.x <= hi(from.x, to.x) && l.y >= lo(from.y, to.y) && l.y <= hi(from.y, to.y)
-                    && l.z >= lo(from.z, to.z) && l.z <= hi(from.z, to.z) && filter.includeTypes.includes(b.typeId)) locations.push({ ...l });
-            }
-            return { getBlockLocationIterator: () => locations[Symbol.iterator]() };
-        } };
-    const world = { afterEvents: events, getDimension: () => dimension,
-        getDynamicProperty(name) { assert.ok(ready,"world reads deferred until worldLoad"); return props.get(name); },
-        setDynamicProperty(name,value) { writes++; props.set(name,value); } };
-    const system = { beforeEvents: { startup: { subscribe() {} } }, afterEvents: events,
-        runJob(generator) { jobs.push(generator); },
-        runInterval(fn,ticks) { const id=++nextTimer; timers.set(id,{fn,ticks}); return id; },
-        clearRun: id => timers.delete(id) };
-    globalThis.__cropLifecycle = { world, system, message: (...args) => args, observePiston() {},
-        createTorchflowerSupport: () => ({ observe() {}, invalidate() {} }),
-        BlockPermutation: { resolve: typeId => ({ typeId }) },
-        BlockVolume: class { constructor(from, to) { this.from = from; this.to = to; } } };
-    const source = readFileSync(new URL("../torchlight_bp/scripts/main.js", import.meta.url), "utf8")
-        .replace(/^import \{([^}]+)\} from "[^"]+";/gm,"const {$1} = globalThis.__cropLifecycle;");
-    await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}#${serial++}`);
-    delete globalThis.__cropLifecycle;
-    assert.equal(timers.size,0,"no pre-world interval");
-    ready=true; fire("worldLoad");
-    const put = (x,typeId) => {
-        const block={location:{x,y:0,z:0},typeId,dimension,setPermutation(p) { counts.set++; this.typeId=p.typeId; }};
-        cells.set(key(block.location),block); return block;
-    };
-    const messages = [];
-    const player = {dimension, location:{x:0,y:0,z:0},sendMessage(m){messages.push(m);}};
-    return { counts, timers, fire, callbacks, subscribeOptions, put, props, cells, jobs, volumeCalls, messages, player, get writes() { return writes; },
-        sweep() { fire("scriptEventReceive",{id:"torchlight:sweep",sourceEntity:player}); },
-        stepJob() { if(jobs[0]?.next().done) jobs.shift(); },
-        finishJob() { let steps=0; while(jobs.length) { assert.ok(++steps < 5000); this.stepJob(); } },
-        check() { for (const {fn,ticks} of [...timers.values()]) { assert.equal(ticks,20); fn(); } } };
-}
+import { harness } from "./harness.mjs";
 
 {
     const h=await harness();
@@ -113,10 +56,11 @@ console.log("PASS production crop timer: idle, deduplication, maturity, unloaded
 }
 {
     const h=await harness(); h.put(0,"minecraft:torchflower_crop");
-    h.fire("playerSpawn",{initialSpawn:true,player:h.player}); h.finishJob();
+    const spawned=h.makePlayer("p1");
+    h.fire("playerSpawn",{initialSpawn:true,player:spawned}); h.finishJob();
     assert.equal(h.props.get("torchlight:migrated_v1"),true);
     assert.equal(h.timers.size,1,"one-time migration enrolls immature pre-existing crops");
-    h.fire("playerSpawn",{initialSpawn:true,player:h.player}); assert.equal(h.jobs.length,0);
+    h.fire("playerSpawn",{initialSpawn:true,player:h.makePlayer("p2")}); assert.equal(h.jobs.length,0);
     h.put(0,"minecraft:torchflower"); h.check(); assert.equal(h.timers.size,0);
 }
 {

@@ -1,0 +1,18 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "torchlight:torchflower_kindler_recipe" },
+        "tags": ["crafting_table"],
+        "pattern": ["F", "S"],
+        "key": {
+            "F": { "item": "minecraft:torchflower" },
+            "S": { "item": "minecraft:stick" }
+        },
+        "unlock": [
+            { "item": "minecraft:torchflower" },
+            { "item": "minecraft:torchflower_seeds" },
+            { "item": "torchlight:torchflower_kindler" }
+        ],
+        "result": { "item": "torchlight:torchflower_kindler", "count": 1 }
+    }
+}

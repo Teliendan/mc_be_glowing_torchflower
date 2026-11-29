@@ -16,3 +16,5 @@ Vanilla terminology: Mojang bedrock-samples commit `46ba6ea985fb5a92d79a9419198f
 Match Bedrock torchflower names from the pinned Mojang reference, not Java names or literal translations. Sweep and one-time setup have separate complete messages. Count labels avoid fragile plural grammar.
 
 2026-10-21: added the growing-crop registration message for setup/sweep, with all nine locales and aliases. Crop-only discovery no longer reports an empty sweep; the count describes crops found, including already registered ones.
+
+2026-11-29: Torchflower Kindler: item name and three action-bar messages (`kindler.lit`, `kindler.empty`, `kindler.crops`) in all nine locales; `sweep.busy` removed with the sweep lock. The name says "a thing that lights flowers up" and avoids lighter words (Czech *Zapalovač* is a cigarette lighter, rejected by the owner): cs *Rozsvěcovač květin* (owner-fixed), es *Avivador de flores*, pt *Iluminador de flores*, de *Blumenerleuchter*, fr *Illuminateur de fleurs*, pl *Rozświetlacz kwiatów*. AI drafts, not natively reviewed.

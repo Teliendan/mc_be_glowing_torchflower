@@ -1,5 +1,5 @@
 import { message } from "./messages.js";
-import { world, system, BlockPermutation, BlockVolume } from "@minecraft/server";
+import { world, system, BlockPermutation, BlockVolume, ItemStack, MolangVariableMap } from "@minecraft/server";
 import { createTorchflowerSupport, observePiston } from "./support.js";
 
 // ---------------------------------------------------------------------------
@@ -23,7 +23,12 @@ const VANILLA_CROP   = "minecraft:torchflower_crop";
 const GLOWING_FLOWER = "torchlight:torchflower";
 const flowerSupport = createTorchflowerSupport(system);
 
-system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry }) => {
+    // The Torchflower Kindler: both callbacks go to one debounced handler (see the Kindler section).
+    itemComponentRegistry.registerCustomComponent("torchlight:kindler", {
+        onUse({ source }) { useKindler(source); },
+        onUseOn({ source }) { useKindler(source); },
+    });
     blockComponentRegistry.registerCustomComponent("torchlight:support", {
         onPlace({ block }) { flowerSupport.observe(block, { reset: true }); },
         onRandomTick({ block }) { flowerSupport.tick(block); },
@@ -44,17 +49,15 @@ function syncCropTimer(list) {
     else if (!list.length && cropTimer !== undefined) { system.clearRun(cropTimer); cropTimer = undefined; }
 }
 
-// Manual sweep (/scriptevent torchlight:sweep)
-const SWEEP_RADIUS   = 32;
-const SWEEP_HEIGHT   = 16;
-
-// First-run migration: wider than a manual sweep, since it only happens once per world.
+// Sweep shapes. Setup is wider than the command, since it only happens once per world:
 // 97 x 49 x 97 ~= 460k blocks, walked incrementally by system.runJob over several
 // seconds in the background. The player can keep playing while it runs.
-const MIGRATE_RADIUS = 48;
-const MIGRATE_HEIGHT = 24;
-
-let sweepRunning = false;
+// `/scriptevent torchlight:sweep` needs cheats, so it is a developer tool; players use the Kindler.
+const SETUP_SWEEP   = { shape: "box", radius: 48, height: 24, report: chatReport("setup") };
+const COMMAND_SWEEP = { shape: "box", radius: 32, height: 16, report: chatReport("sweep") };
+const KINDLER_RADIUS = 16;
+const KINDLER_SWEEP = { shape: "sphere", radius: KINDLER_RADIUS, height: KINDLER_RADIUS, effects: true, report: kindlerReport };
+const SPARK_LIMIT = 32;                             // flame and crop particles per Kindler use
 
 // --- pending-crop bookkeeping ----------------------------------------------
 // The list lives in memory (loaded once after worldLoad, the only writer) and is written to the
@@ -90,17 +93,22 @@ function trackCrop(loc, dimensionId) {
 
 /** Adds positions not yet tracked; returns how many were new. */
 function trackCrops(positions, dimensionId) {
-    if (!positions.length) return 0;
+    return enrollCrops(positions, dimensionId).length;
+}
+
+/** Adds positions not yet tracked (deduped by key, so overlapping sweeps never enroll twice); returns the new ones. */
+function enrollCrops(positions, dimensionId) {
+    if (!positions.length) return [];
     const list = getCrops();
-    let added = 0;
+    const added = [];
     for (const loc of positions) {
         const key = cropKey(dimensionId, loc.x, loc.y, loc.z);
         if (cropKeys.has(key)) continue;
         cropKeys.add(key);
         list.push({ x: loc.x, y: loc.y, z: loc.z, d: dimensionId });
-        added++;
+        added.push(loc);
     }
-    if (added) savePendingCrops();
+    if (added.length) savePendingCrops();
     syncCropTimer(list);
     return added;
 }
@@ -174,14 +182,13 @@ function checkPendingCrops() {
 
 // 3) Existing finite sweep also discovers growing crops, regardless of planter.
 //    Uses system.runJob and yields between reads so the engine can spread the
-//    finite volume walk across ticks.
-function sweepAround(player, radius, height, label) {
-    if (sweepRunning) {
-        player.sendMessage(message("sweep.busy"));
-        return;
-    }
-    sweepRunning = true;
-
+//    finite volume walk across ticks. One job function serves the setup sweep, the command sweep
+//    and the Kindler (options: shape, effects, report).
+//    No lock: sweeps may overlap (two players, setup plus Kindler). Every write re-reads the block and
+//    swaps only a vanilla flower, and enrollCrops dedupes by key, so nothing is swapped or enrolled twice.
+function sweepAround(player, options) {
+    const { shape, radius, height, effects, report } = options;
+    const sphere = shape === "sphere";
     const dim = player.dimension;
     const o = player.location;
     const ox = Math.floor(o.x), oy = Math.floor(o.y), oz = Math.floor(o.z);
@@ -189,6 +196,7 @@ function sweepAround(player, radius, height, label) {
     let converted = 0;
     let stepWrites = 0;
     let growing = 0;
+    let flames = 0;
     const discoveredCrops = [];
 
     // One filtered volume query per 16 x 16 column instead of one getBlock per
@@ -217,9 +225,13 @@ function sweepAround(player, radius, height, label) {
                         hits = [];  // unreadable column: skip it
                     }
                     for (const loc of hits) {
+                        if (sphere) {
+                            const dx = loc.x - ox, dy = loc.y - oy, dz = loc.z - oz;
+                            if (dx * dx + dy * dy + dz * dz > radius * radius) continue;
+                        }
                         let block;
                         try {
-                            block = dim.getBlock(loc);
+                            block = dim.getBlock(loc);  // fresh read just before the write
                         } catch {
                             block = undefined;
                         }
@@ -227,42 +239,121 @@ function sweepAround(player, radius, height, label) {
                         if (type === VANILLA_FLOWER) {
                             makeGlowing(block);
                             converted++;
+                            if (effects && flames < SPARK_LIMIT) { flames++; flameAt(dim, loc); }
                             if (++stepWrites >= SWEEP_WRITES_PER_STEP) { stepWrites = 0; yield; }
                         } else if (type === VANILLA_CROP) {
                             growing++;
                             discoveredCrops.push({ ...block.location });
                         }
                     }
+                    stepWrites = 0;
                     yield; // hand control back to the game each column
                 }
             }
         }
-        const newlyTracked = trackCrops(discoveredCrops, dim.id);
-        sweepRunning = false;
-        if (converted > 0) player.sendMessage(message(`${label}.complete`, converted));
-        else if (growing === 0) player.sendMessage(message(`${label}.empty`));
-        if (newlyTracked > 0) player.sendMessage(message("crops.tracked", newlyTracked));
+        const fresh = enrollCrops(discoveredCrops, dim.id);
+        if (effects) for (const loc of fresh.slice(0, SPARK_LIMIT)) cropGrowthAt(dim, loc);
+        try {
+            report(player, { converted, growing, newlyTracked: fresh.length });
+        } catch { /* the player left while the job ran */ }
     }());
 }
 
-// Manual sweep, for bases far from where the migration ran.
+function chatReport(label) {
+    return (player, { converted, growing, newlyTracked }) => {
+        if (converted > 0) player.sendMessage(message(`${label}.complete`, converted));
+        else if (growing === 0) player.sendMessage(message(`${label}.empty`));
+        if (newlyTracked > 0) player.sendMessage(message("crops.tracked", newlyTracked));
+    };
+}
+
+function kindlerReport(player, { converted, newlyTracked }) {
+    const bar = converted > 0 ? message("kindler.lit", converted)
+        : newlyTracked > 0 ? message("kindler.crops", newlyTracked)
+        : message("kindler.empty");
+    player.onScreenDisplay.setActionBar(bar);
+}
+
+// --- cosmetic effects (a failure here must never touch the logic above) -----------------------
+
+function fx(fn) {
+    try { fn(); } catch { /* an effect may fail (unloaded chunk); the sweep is unaffected */ }
+}
+const flameAt = (dim, loc) => fx(() => dim.spawnParticle("minecraft:basic_flame_particle", { x: loc.x + 0.5, y: loc.y + 0.4, z: loc.z + 0.5 }));
+const cropGrowthAt = (dim, loc) => fx(() => dim.spawnParticle("minecraft:crop_growth_emitter", { x: loc.x + 0.5, y: loc.y + 0.5, z: loc.z + 0.5 }));
+
+// --- Torchflower Kindler -------------------------------------------------------------------------
+// Use triggers: onUse fires even during the item cooldown (MCPE-182991), onUseOn is unreliable
+// (MCPE-189942) and the player may aim at glass, so both go to one handler. A per-player script
+// debounce (not getCooldownTicksRemaining: the native cooldown may already have started) makes a held
+// use button start at most one sweep per second.
+
+const KINDLER_ID = "torchlight:torchflower_kindler";
+const KINDLER_COOLDOWN_CATEGORY = "torchlight:kindler";
+const KINDLER_DEBOUNCE_TICKS = 20;
+const KINDLER_EFFECT_SECONDS = 0.8;
+const KINDLER_SOUND = "chime.amethyst_block";
+const lastKindlerUse = new Map();   // player id -> system.currentTick of the last accepted use
+
+function useKindler(player) {
+    const now = system.currentTick;
+    const last = lastKindlerUse.get(player.id);
+    if (last !== undefined && now - last < KINDLER_DEBOUNCE_TICKS) return;
+    lastKindlerUse.set(player.id, now);
+    fx(() => player.startItemCooldown(KINDLER_COOLDOWN_CATEGORY, KINDLER_DEBOUNCE_TICKS));  // hotbar overlay
+    kindlerEffect(player);
+    sweepAround(player, KINDLER_SWEEP);
+}
+
+world.afterEvents.playerLeave.subscribe((e) => lastKindlerUse.delete(e.playerId));
+
+// The effect is a pack setting (BP manifest toggle, per world): off = ring (default), on = bubble. It is
+// re-read on every use; there is no settings-changed event. An absent or non-true value means ring.
+const KINDLER_BUBBLE_SETTING = "torchlight:kindler_bubble";
+function kindlerEffectId() {
+    let bubble = false;
+    try { bubble = world.getPackSettings()[KINDLER_BUBBLE_SETTING] === true; } catch { /* unreadable: ring */ }
+    return bubble ? "torchlight:kindler_bubble" : "torchlight:kindler_ring";
+}
+function kindlerEffect(player) {
+    fx(() => {
+        const vars = new MolangVariableMap();
+        vars.setFloat("variable.radius", KINDLER_RADIUS);
+        vars.setFloat("variable.duration", KINDLER_EFFECT_SECONDS);
+        const l = player.location;
+        player.dimension.spawnParticle(kindlerEffectId(), { x: l.x, y: l.y + 0.1, z: l.z }, vars);
+        player.dimension.playSound(KINDLER_SOUND, l, { volume: 0.8, pitch: 1.0 });
+    });
+}
+
+// Developer command: needs cheats, so it is not mentioned in any player text.
 system.afterEvents.scriptEventReceive.subscribe((e) => {
-    if (e.id !== "torchlight:sweep") return;
     const player = e.sourceEntity;
-    if (!player) return;
-    player.sendMessage(message("sweep.start"));
-    sweepAround(player, SWEEP_RADIUS, SWEEP_HEIGHT, "sweep");
+    if (e.id === "torchlight:sweep") {
+        if (!player) return;
+        player.sendMessage(message("sweep.start"));
+        sweepAround(player, COMMAND_SWEEP);
+    }
 }, { namespaces: ["torchlight"] });
 
-// 4) First-run migration: convert torchflowers that already existed in the world
-//    before the mod was installed. Runs ONCE per world, then never again.
+// 4) First spawn: every player gets one Kindler, once; then the one-time setup sweep (once per world).
+//    The gift does not depend on the setup.
+const KINDLER_GIVEN_PROP = "torchlight:kindler_given";
+
+function giveKindler(player) {
+    if (player.getDynamicProperty(KINDLER_GIVEN_PROP) === true) return;
+    const left = player.getComponent("inventory").container.addItem(new ItemStack(KINDLER_ID, 1));
+    if (left) player.dimension.spawnItem(left, player.location);   // inventory full: at their feet
+    player.setDynamicProperty(KINDLER_GIVEN_PROP, true);
+}
+
 world.afterEvents.playerSpawn.subscribe((e) => {
     if (!e.initialSpawn) return;
+    giveKindler(e.player);
     if (world.getDynamicProperty(MIGRATED_PROP) === true) return;
 
-    if (sweepRunning) return;
     e.player.sendMessage(message("setup.start"));
-    sweepAround(e.player, MIGRATE_RADIUS, MIGRATE_HEIGHT, "setup");
+    sweepAround(e.player, SETUP_SWEEP);
     // Mark setup only after its message and background job have started.
     world.setDynamicProperty(MIGRATED_PROP, true);
 });

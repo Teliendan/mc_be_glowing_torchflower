@@ -3,3 +3,5 @@
 pack.name=Glowing Torchflower — Behavior Pack
 ## Context: Pack title or description for torchlight_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.
 pack.description=v1.0.0 · Glowing Torchflower behavior pack: makes torchflowers emit light at level 14.
+## Context: Label of a world setting for the Torchflower Kindler item. On shows its use effect as a sphere (bubble) that reveals the reach up and down; off shows a flat ring on the ground. Torchflower Kindler is the item name.
+torchlight.settings.kindler_bubble=Torchflower Kindler: show the reach as a bubble

@@ -39,5 +39,12 @@
       "inGameName": "Torchflower",
       "reason": "Intentional: the glowing block keeps the vanilla Torchflower name in game so it reads as the same flower; the wiki names the feature after the mod, Glowing Torchflower."
     }
+  ],
+  "settingBindings": [
+    {
+      "name": "torchlight:kindler_bubble",
+      "featureId": "torchlight:torchflower_kindler",
+      "behaviorId": "torchlight:torchflower_kindler/setting"
+    }
   ]
 }
