@@ -3,7 +3,7 @@
     "id": "torchlight:torchflower/icon",
     "featureId": "torchlight:torchflower",
     "source": "torchlight_rp/textures/blocks/torchflower.png",
-    "kind": "texture",
+    "kind": "item",
     "alt": "Glowing Torchflower"
   },
   {
