@@ -1,6 +1,6 @@
 # Glowing Torchflower for Minecraft Bedrock
 
-Torchflowers glow as bright as a torch. Everything else about the flower stays vanilla. Their light level is 14, as if the bloom were a real flame.
+Torchflowers glow as bright as a torch. Otherwise the flower stays close to vanilla. Their light level is 14, as if the bloom were a real flame.
 
 > **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
 
@@ -12,7 +12,7 @@ Torchflowers glow as bright as a torch. Everything else about the flower stays v
 - **Growing:** torchflower seeds grow as normal, and the mature flower glows.
 - **Flowers already in your world:** the first time you join a world with the add-on, it lights the torchflowers around you once, automatically.
 - **Torchflower Kindler:** some flowers stay unlit: ones in your world before the add-on, ones grown from seeds a farmer villager planted, ones placed by commands or structures. Use the Kindler and every unlit torchflower within 16 blocks of you lights up, even behind glass or walls. Growing crops in range glow once they are grown. You get one the first time you join a world, and you can craft more from a torchflower above a stick. A world setting (edit world, then the add-on's settings) switches the use effect between a ring on the ground (default) and a sphere that shows the reach up and down.
-- **Still a torchflower:** breaking a glowing flower drops a normal torchflower. Dye, suspicious stew, composting, sniffer drops and trading stay vanilla.
+- **Still a torchflower:** breaking a glowing flower drops a normal torchflower. Dye, suspicious stew, composting, sniffer drops and trading stay vanilla. Bees are the exception: they ignore a glowing torchflower (see Known issues).
 - **Vanilla rules:** the flower grows on the same soils as before, pops when its soil is removed or moved by a piston, pops in water and burns in lava.
 - **Vibrant Visuals:** with Vibrant Visuals on, the flame-coloured petals of the glowing torchflower shine like a torch.
 - **Languages:** English, Czech, German, French, Polish, Spanish (Spain and Mexico) and Portuguese (Portugal and Brazil). The translations are AI drafts; corrections are welcome.
