@@ -6,7 +6,7 @@
 
 ## Closed
 
-- Pack setting (owner, Bedrock 1.26.65, 2026-11-29): the pack stays in the world's pack list (MCPE-226249 not reproduced), the toggle shows and switches ring/bubble. Label reworded the same day to "Torchflower Kindler: show the reach as a bubble" (owner: cleaner wording).
+- Pack setting (owner, Bedrock 1.26.65, 2026-11-29): the pack stays in the world's pack list (MCPE-226249 not reproduced), the toggle shows and switches ring/sphere. Label reworded the same day to "Torchflower Kindler: show the reach as a sphere" (owner: cleaner wording).
 - Revisit unlit torchflowers (owner, 2026-11-21): done 2026-11-29 as the Torchflower Kindler item (`VANILLA_PARITY.md`).
 - Lava, fire and pistons, and pale moss as soil: owner results 2026-11-21 in `VANILLA_PARITY.md`
   ("In-game results"). The crop checker budget (2026-11-21) was accepted without a game check.

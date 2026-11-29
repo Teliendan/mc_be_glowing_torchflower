@@ -124,57 +124,57 @@
             }
           }
         },
-        "torchlight.settings.kindler_bubble": {
-          "source": "Torchflower Kindler: show the reach as a bubble",
+        "torchlight.settings.kindler_sphere": {
+          "source": "Torchflower Kindler: show the reach as a sphere",
           "context": {
-            "meaning": "Label of a world setting for the Torchflower Kindler item. On shows its use effect as a sphere (bubble) that reveals the reach up and down; off shows a flat ring on the ground. Torchflower Kindler is the item name.",
+            "meaning": "Label of a world setting for the Torchflower Kindler item. On shows its use effect as a sphere of sparks that reveals the reach up and down; off shows a flat ring on the ground. Torchflower Kindler is the item name.",
             "location": "torchlight_bp: pack settings screen (edit world, the add-on's settings)",
             "trigger": "Opening the add-on's settings",
             "tone": "Clear concise UI",
-            "grammar": "Toggle label, an instruction. On = bubble; off (default) = flat ring, which the label does not need to name.",
+            "grammar": "Toggle label, an instruction. On = sphere; off (default) = flat ring, which the label does not need to name.",
             "constraints": "Use the item's translated name for Torchflower Kindler. Keep it short enough for a toggle label. No player gender assumptions."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Rozsvěcovač květin: zobrazit dosah jako bublinu",
+              "text": "Rozsvěcovač květin: zobrazit dosah jako kouli",
               "status": "ai-draft",
-              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+              "based_on": "fb44f0e438d2dfda44350093f3c0ed828a5dc7d493216ba0343e5f8c7effd428"
             },
             "es_ES": {
-              "text": "Avivador de flores: mostrar el alcance como una burbuja",
+              "text": "Avivador de flores: mostrar el alcance como una esfera",
               "status": "ai-draft",
-              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+              "based_on": "fb44f0e438d2dfda44350093f3c0ed828a5dc7d493216ba0343e5f8c7effd428"
             },
             "es_MX": {
-              "text": "Avivador de flores: mostrar el alcance como una burbuja",
+              "text": "Avivador de flores: mostrar el alcance como una esfera",
               "status": "ai-draft",
-              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+              "based_on": "fb44f0e438d2dfda44350093f3c0ed828a5dc7d493216ba0343e5f8c7effd428"
             },
             "pt_PT": {
-              "text": "Iluminador de flores: mostrar o alcance como uma bolha",
+              "text": "Iluminador de flores: mostrar o alcance como uma esfera",
               "status": "ai-draft",
-              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+              "based_on": "fb44f0e438d2dfda44350093f3c0ed828a5dc7d493216ba0343e5f8c7effd428"
             },
             "pt_BR": {
-              "text": "Iluminador de flores: mostrar o alcance como uma bolha",
+              "text": "Iluminador de flores: mostrar o alcance como uma esfera",
               "status": "ai-draft",
-              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+              "based_on": "fb44f0e438d2dfda44350093f3c0ed828a5dc7d493216ba0343e5f8c7effd428"
             },
             "de_DE": {
               "text": "Blumenerleuchter: Reichweite als Kugel anzeigen",
               "status": "ai-draft",
-              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+              "based_on": "fb44f0e438d2dfda44350093f3c0ed828a5dc7d493216ba0343e5f8c7effd428"
             },
             "fr_FR": {
-              "text": "Illuminateur de fleurs : afficher la portée en bulle",
+              "text": "Illuminateur de fleurs : afficher la portée en sphère",
               "status": "ai-draft",
-              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+              "based_on": "fb44f0e438d2dfda44350093f3c0ed828a5dc7d493216ba0343e5f8c7effd428"
             },
             "pl_PL": {
-              "text": "Rozświetlacz kwiatów: pokaż zasięg jako bańkę",
+              "text": "Rozświetlacz kwiatów: pokaż zasięg jako kulę",
               "status": "ai-draft",
-              "based_on": "88e691b483b97aadd7729cdfd004d1a8d48c9be5ea552cbef5ed626aed9d0c0c"
+              "based_on": "fb44f0e438d2dfda44350093f3c0ed828a5dc7d493216ba0343e5f8c7effd428"
             }
           }
         }

@@ -6,7 +6,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+        "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+        "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
@@ -37,7 +37,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+        "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
@@ -45,7 +45,7 @@
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+        "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
@@ -68,7 +68,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+        "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
@@ -76,7 +76,7 @@
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+        "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
@@ -99,7 +99,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+        "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
@@ -107,7 +107,7 @@
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+        "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
@@ -130,7 +130,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+        "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
       },
       {
         "path": "torchlight_bp/items/torchflower_kindler.json",
@@ -138,26 +138,26 @@
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+        "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
       }
     ]
   },
   {
     "featureId": "torchlight:torchflower_kindler",
     "id": "torchlight:torchflower_kindler/setting",
-    "text": "Setting \"Torchflower Kindler: show the reach as a bubble\": find it under edit world, then the add-on's settings. Off (the default) shows a ring of sparks spreading over the ground; on shows a bubble that also shows how far the reach goes up and down. It only changes how the use looks; the reach stays 16 blocks. It applies to everyone in the world, from the next use.",
+    "text": "Setting \"Torchflower Kindler: show the reach as a sphere\": find it under edit world, then the add-on's settings. Off (the default) shows a ring of sparks spreading over the ground; on shows a sphere that also shows how far the reach goes up and down. It only changes how the use looks; the reach stays 16 blocks. It applies to everyone in the world, from the next use.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+        "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
       },
       {
         "path": "torchlight_bp/manifest.json",
-        "sha256": "77a6c1146e7e093898d9b4eac0ce432a0f67d43a44b84d3150cde373de1966e7"
+        "sha256": "e0c4861cbe841c13b7d4bb66213198f7367c0fd542f1b7d1210e86f001dff537"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+        "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
       }
     ]
   }

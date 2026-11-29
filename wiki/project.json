@@ -42,7 +42,7 @@
   ],
   "settingBindings": [
     {
-      "name": "torchlight:kindler_bubble",
+      "name": "torchlight:kindler_sphere",
       "featureId": "torchlight:torchflower_kindler",
       "behaviorId": "torchlight:torchflower_kindler/setting"
     }

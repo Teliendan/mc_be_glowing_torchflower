@@ -31,8 +31,8 @@
     "settings": [
         {
             "type": "toggle",
-            "text": "torchlight.settings.kindler_bubble",
-            "name": "torchlight:kindler_bubble",
+            "text": "torchlight.settings.kindler_sphere",
+            "name": "torchlight:kindler_sphere",
             "default": false
         }
     ]

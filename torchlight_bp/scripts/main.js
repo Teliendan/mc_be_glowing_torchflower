@@ -307,13 +307,13 @@ function useKindler(player) {
 
 world.afterEvents.playerLeave.subscribe((e) => lastKindlerUse.delete(e.playerId));
 
-// The effect is a pack setting (BP manifest toggle, per world): off = ring (default), on = bubble. It is
+// The effect is a pack setting (BP manifest toggle, per world): off = ring (default), on = sphere. It is
 // re-read on every use; there is no settings-changed event. An absent or non-true value means ring.
-const KINDLER_BUBBLE_SETTING = "torchlight:kindler_bubble";
+const KINDLER_SPHERE_SETTING = "torchlight:kindler_sphere";
 function kindlerEffectId() {
-    let bubble = false;
-    try { bubble = world.getPackSettings()[KINDLER_BUBBLE_SETTING] === true; } catch { /* unreadable: ring */ }
-    return bubble ? "torchlight:kindler_bubble" : "torchlight:kindler_ring";
+    let sphere = false;
+    try { sphere = world.getPackSettings()[KINDLER_SPHERE_SETTING] === true; } catch { /* unreadable: ring */ }
+    return sphere ? "torchlight:kindler_sphere" : "torchlight:kindler_ring";
 }
 function kindlerEffect(player) {
     fx(() => {

@@ -7,7 +7,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bbdf01612a0392aab147831c46840d44b38f813b21336f75a8f73f4bdb61bab"
+        "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
       },
       {
         "path": "torchlight_bp/items/torchflower_kindler.json",
@@ -15,7 +15,7 @@
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "e34195744df0fd0bb2b43509a1a130ecf73b573f243527c2457889a60d4ad426"
+        "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
       }
     ]
   }

@@ -142,7 +142,7 @@ console.log("PASS gift: once per player, dropped when the inventory is full, ind
 }
 console.log("PASS debounce: one sweep per 20 ticks per player, both triggers share it");
 
-// Effects: always play, also when nothing is found; the pack setting picks ring (default) or bubble; spark counts are capped.
+// Effects: always play, also when nothing is found; the pack setting picks ring (default) or sphere; spark counts are capped.
 {
     const h = await harness(), p = h.makePlayer("a", { at: { x: 2, y: 3, z: 4 } });
     at(h, 1000); use(h, p); h.finishJob();
@@ -150,23 +150,23 @@ console.log("PASS debounce: one sweep per 20 ticks per player, both triggers sha
     assert.equal(h.particles.length, 1); assert.equal(h.particles[0].id, "torchlight:kindler_ring", "default effect is the ring");
     assert.equal(h.particles[0].vars.floats["variable.radius"], 16); assert.ok(h.particles[0].vars.floats["variable.duration"] > 0);
     assert.equal(h.sounds.length, 1); assert.equal(h.sounds[0].id, "chime.amethyst_block");
-    // the pack setting is read on every use: bubble only for exactly true; absent, other types and a failing read give the ring
+    // the pack setting is read on every use: sphere only for exactly true; absent, other types and a failing read give the ring
     const effect = async (setting) => {
         const e = await harness(), q = e.makePlayer("q");
-        if (setting !== undefined) e.packSettings["torchlight:kindler_bubble"] = setting;
+        if (setting !== undefined) e.packSettings["torchlight:kindler_sphere"] = setting;
         use(e, q); e.finishJob(); return e.particles[0].id;
     };
-    assert.equal(await effect(false), "torchlight:kindler_ring"); assert.equal(await effect(true), "torchlight:kindler_bubble");
+    assert.equal(await effect(false), "torchlight:kindler_ring"); assert.equal(await effect(true), "torchlight:kindler_sphere");
     assert.equal(await effect(undefined), "torchlight:kindler_ring", "missing value");
-    for (const odd of ["bubble", "true", 1, null, "ring"]) assert.equal(await effect(odd), "torchlight:kindler_ring", `unknown value ${odd}`);
-    h.packSettings["torchlight:kindler_bubble"] = true; at(h, 1100); use(h, p); h.finishJob();
-    assert.equal(h.particles.at(-1).id, "torchlight:kindler_bubble", "changed setting applies on the next use");
-    h.packSettings["torchlight:kindler_bubble"] = false; at(h, 1200); use(h, p); h.finishJob();
+    for (const odd of ["sphere", "true", 1, null, "ring"]) assert.equal(await effect(odd), "torchlight:kindler_ring", `unknown value ${odd}`);
+    h.packSettings["torchlight:kindler_sphere"] = true; at(h, 1100); use(h, p); h.finishJob();
+    assert.equal(h.particles.at(-1).id, "torchlight:kindler_sphere", "changed setting applies on the next use");
+    h.packSettings["torchlight:kindler_sphere"] = false; at(h, 1200); use(h, p); h.finishJob();
     assert.equal(h.particles.at(-1).id, "torchlight:kindler_ring");
     // the setting is declared in the BP manifest as a toggle, off by default (ring), with a localized text key
     const manifest = JSON.parse(readFileSync(new URL("../torchlight_bp/manifest.json", import.meta.url), "utf8"));
     assert.equal(manifest.format_version, 3);
-    assert.deepEqual(manifest.settings, [{ type: "toggle", text: "torchlight.settings.kindler_bubble", name: "torchlight:kindler_bubble", default: false }]);
+    assert.deepEqual(manifest.settings, [{ type: "toggle", text: "torchlight.settings.kindler_sphere", name: "torchlight:kindler_sphere", default: false }]);
     // no leftover developer switch
     const src = readFileSync(new URL("../torchlight_bp/scripts/main.js", import.meta.url), "utf8");
     assert.ok(!/kindler_effect|TEMPORARY/.test(src), "no temporary switch in main.js");
