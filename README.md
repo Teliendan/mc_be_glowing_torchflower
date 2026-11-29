@@ -1,8 +1,10 @@
 # Glowing Torchflower for Minecraft Bedrock
 
-Torchflowers glow with light level 14, as bright as a torch, as if their bloom were a real flame. Everything else about the flower stays vanilla.
+Torchflowers glow as bright as a torch. Everything else about the flower stays vanilla. Their light level is 14, as if the bloom were a real flame.
 
-> **Status: Not released yet.** The first test version will appear on the Releases page. Download: [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
+> **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
+
+**Project page:** [teliendan.com](https://teliendan.com/mods/glowing-torchflower/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [the flower and the Kindler in detail](https://teliendan.com/wiki/glowing-torchflower/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
 
 ## Features
 
@@ -17,7 +19,7 @@ Torchflowers glow with light level 14, as bright as a torch, as if their bloom w
 
 ## Install
 
-1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases) once the first version is out.
+1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
 2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports both packs.
 3. In the world settings, turn on the Glowing Torchflower **behavior pack** (its resource pack comes with it). New and existing worlds both work.
 
@@ -33,7 +35,7 @@ Requirements: tested on Minecraft Bedrock 1.26.65. No experimental toggles are n
 
 ## Feedback
 
-Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
+Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=glowing-torchflower&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
 
 ## Credits
 
@@ -56,4 +58,4 @@ How the glowing flower works, pack layout, tests and design notes: [docs/DEVELOP
 
 ## What's new
 
-The changelog starts with the first release; see the [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
+See [CHANGELOG.md](CHANGELOG.md) and the [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
