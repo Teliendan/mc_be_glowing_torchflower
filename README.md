@@ -25,7 +25,7 @@ Torchflowers glow as bright as a torch. Otherwise the flower stays close to vani
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
-Requirements: tested on Minecraft Bedrock 1.26.65. No experimental toggles are needed. It works on its own and needs none of my other add-ons.
+Requirements: tested on Minecraft Bedrock 1.26.65. Newer updates usually work too. No experimental toggles are needed. It works on its own and needs none of my other add-ons.
 
 ## Known issues
 
