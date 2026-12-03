@@ -20,6 +20,10 @@ Folder: `glowing_torchflower` (repository `mc_be_glowing_torchflower`); wiki and
 - Packs: `torchlight_bp/` (JSON plus Script API in `scripts/`) and `torchlight_rp/`. Pack format
   and Script API: `@minecraft/server` 2.8.0, min engine 1.21.130 (`torchlight_bp/manifest.json`).
 - `tools/make_torchflower_texture.py` copies the 16x16 vanilla torchflower sprite into the RP. `tools/make_kindler_art.py` builds the Kindler icon (vanilla torchflower bloom on a piece of the vanilla stick) and the 8x8 `kindler_spark` particle texture; particles `kindler_sphere` and `kindler_ring` take `variable.radius` and `variable.duration` from script (`MolangVariableMap`).
+- `tools/make_pack_icon.py` builds both 256x256 pack icons in the workspace house style (`tools/render/pack_icon.py`,
+  `.claude/skills/bedrock-art/references/pack-icons.md`): the shipped crossed-plane model and texture, turned 22 degrees,
+  unshaded like the block (`face_dimming` false), on the ember accent with the flame's halo (owner, 2026-12-03; it
+  replaced a flat 128 px sprite).
 - Deploy with `.\mods deploy glowing_torchflower` from the workspace; build the add-on locally with
   `.\mods package glowing_torchflower`. Tests: `node tests/run.mjs` (also run by `.\mods verify glowing_torchflower`).
 - Unreleased player-facing changes wait in `changes/`; `CHANGELOG.md` is written by the first
