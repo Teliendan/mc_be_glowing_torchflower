@@ -95,7 +95,7 @@
   {
     "featureId": "torchlight:torchflower",
     "id": "torchlight:torchflower/large-farm",
-    "text": "On a large torchflower farm, a grown crop can take a few seconds to start glowing. Up to 32 crops light within about a second; a farm of 200 crops can take up to about 7 seconds.",
+    "text": "On a large torchflower farm, a grown crop can take a few seconds to start glowing. A farm of 200 crops can take up to about 7 seconds.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
