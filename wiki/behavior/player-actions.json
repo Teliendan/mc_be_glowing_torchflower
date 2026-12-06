@@ -32,8 +32,8 @@
   },
   {
     "featureId": "torchlight:torchflower",
-    "id": "torchlight:torchflower/collect",
-    "text": "Breaking the glowing flower returns one ordinary torchflower. Its dye, stew, composting and item uses remain ordinary torchflower uses.",
+    "id": "torchlight:torchflower/sweep",
+    "text": "A torchflower that stays unlit (planted before the add-on, grown from seeds a farmer villager planted, or placed by a command or structure) lights up when you use a Torchflower Kindler within 16 blocks of it. Growing crops it finds glow once they are grown.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -63,8 +63,8 @@
   },
   {
     "featureId": "torchlight:torchflower",
-    "id": "torchlight:torchflower/sweep",
-    "text": "A torchflower that stays unlit (planted before the add-on, grown from seeds a farmer villager planted, or placed by a command or structure) lights up when you use a Torchflower Kindler within 16 blocks of it. Growing crops it finds glow once they are grown.",
+    "id": "torchlight:torchflower/collect",
+    "text": "Breaking the glowing flower returns one ordinary torchflower. Its dye, stew, composting and item uses remain ordinary torchflower uses.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
