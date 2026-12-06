@@ -32,7 +32,16 @@
       "featureId": "torchlight:torchflower"
     }
   ],
-  "ruleValues": [],
+  "ruleValues": [
+    {
+      "file": "torchlight_bp/scripts/main.js",
+      "id": "torchlight:torchflower_kindler/reach",
+      "constant": "KINDLER_RADIUS",
+      "label": "Reach",
+      "unit": "blocks",
+      "featureId": "torchlight:torchflower_kindler"
+    }
+  ],
   "displayNameExceptions": [
     {
       "featureId": "torchlight:torchflower",
