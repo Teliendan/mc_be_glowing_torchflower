@@ -16,7 +16,7 @@
         {
           "id": "torchlight:torchflower/obtain",
           "kind": "gathering",
-          "text": "Use ordinary torchflower seeds found by sniffers, grow the crop and place the flower.",
+          "text": "Plant Torchflower Seeds, which a Sniffer digs up, on farmland: the grown flower glows. Any torchflower you place glows at once.",
           "related": []
         }
       ],

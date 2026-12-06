@@ -2,7 +2,7 @@
   {
     "featureId": "torchlight:torchflower",
     "id": "torchlight:torchflower/place",
-    "text": "Place a normal torchflower on a supported soil to make it glow. Player-planted crops keep their normal growth and glow when mature.",
+    "text": "Place a normal torchflower wherever a flower can go, such as grass, dirt or farmland, and it glows. Torchflowers you plant grow as usual and glow once grown.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",

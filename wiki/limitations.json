@@ -2,7 +2,7 @@
   {
     "featureId": "torchlight:torchflower",
     "id": "torchlight:torchflower/pot",
-    "text": "A normally potted torchflower does not glow.",
+    "text": "A torchflower in a flower pot does not glow.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -33,7 +33,7 @@
   {
     "featureId": "torchlight:torchflower",
     "id": "torchlight:torchflower/farmer",
-    "text": "Flowers planted by farmer villagers, flowers away from the first-time setup area and flowers placed by commands or structures can stay unlit. Use a Torchflower Kindler within 16 blocks of them to light them.",
+    "text": "Torchflowers farther than 48 blocks from where you first joined, flowers farmer villagers plant and flowers placed by commands or structures can stay unlit. Use a Torchflower Kindler within 16 blocks of them to light them.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -64,7 +64,7 @@
   {
     "featureId": "torchlight:torchflower",
     "id": "torchlight:torchflower/bees",
-    "text": "The placed glowing flower does not supply nectar to bees or help produce tree nests. The ordinary flower item can still be used to feed bees.",
+    "text": "Bees ignore the placed glowing flower: it gives them no nectar, and saplings growing near it get no bee nest. The ordinary flower item can still be used to feed bees.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
