@@ -145,7 +145,7 @@
   {
     "featureId": "torchlight:torchflower_kindler",
     "id": "torchlight:torchflower_kindler/setting",
-    "text": "Setting \"Torchflower Kindler: show the reach as a sphere\": find it under edit world, then the add-on's settings. Off (the default) shows a ring of sparks spreading over the ground; on shows a sphere that also shows how far the reach goes up and down. It only changes how the use looks; the reach stays 16 blocks. It applies to everyone in the world, from the next use.",
+    "text": "Setting \"Torchflower Kindler: show the reach as a sphere\": find it under edit world, then the add-on's settings. Off (the default) shows a ring of sparks spreading over the ground; on shows a sphere that also shows how far the reach goes up and down. It only changes how the use looks; the reach stays 16 blocks. It takes effect from the next use.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
