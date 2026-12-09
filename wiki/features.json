@@ -28,7 +28,7 @@
         },
         {
           "path": "torchlight_bp/blocks/torchflower.json",
-          "sha256": "819893a2f4429a838f9ebb0442586a5f41289817f7f53479579659abc7adda2f"
+          "sha256": "e891244a861f22cbd2c2d2c6b1396deb75f537921daa7ffa9c9f7605cb157103"
         },
         {
           "path": "torchlight_bp/scripts/main.js",
@@ -79,7 +79,7 @@
         },
         {
           "path": "torchlight_bp/items/torchflower_kindler.json",
-          "sha256": "f617d3a34e6e75bf1bd81b10f56c685817ed57898a82cf17d6b6aba5146d1c99"
+          "sha256": "f6c50fb18a9610f8ec464a7dc2f2275bd5d537fec50e63be075c97dac2fc5c3c"
         },
         {
           "path": "torchlight_bp/scripts/main.js",
