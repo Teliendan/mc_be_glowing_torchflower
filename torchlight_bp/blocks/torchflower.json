@@ -93,6 +93,9 @@
           }
         ]
       },
+      "minecraft:neighbor_change": {
+        "neighbor_directions": ["down"]
+      },
       "torchlight:support": {}
     }
   }

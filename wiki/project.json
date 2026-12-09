@@ -28,7 +28,7 @@
       "featureId": "torchlight:torchflower"
     },
     {
-      "pattern": "torchlight_bp/scripts/support_motion_service.js",
+      "pattern": "torchlight_bp/scripts/support_neighbor.js",
       "featureId": "torchlight:torchflower"
     }
   ],

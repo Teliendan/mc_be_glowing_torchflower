@@ -1,4 +1,4 @@
-import { createSupportMotionService } from "./support_motion_service.js";
+import { createNeighborSupport } from "./support_neighbor.js";
 
 export const FLOWER = "torchlight:torchflower";
 export const SOILS = new Set([
@@ -9,17 +9,9 @@ export const SOILS = new Set([
     "minecraft:mycelium", "minecraft:muddy_mangrove_roots",
 ]);
 
-// Head directions measured by the revision-8 probe on Bedrock 1.26.52.
-const AXES = [
-    { x: 0, y: -1, z: 0 }, { x: 0, y: 1, z: 0 },
-    { x: 0, y: 0, z: 1 }, { x: 0, y: 0, z: -1 },
-    { x: 1, y: 0, z: 0 }, { x: -1, y: 0, z: 0 },
-];
-
 export function createTorchflowerSupport(system) {
-    return createSupportMotionService({
-        now: () => system.currentTick,
-        schedule: (callback, ticks) => system.runTimeout(callback, ticks),
+    return createNeighborSupport({
+        runJob: (job) => system.runJob(job),
         read(dimension, position) {
             try { return dimension.getBlock(position); } catch { return undefined; }
         },
@@ -38,16 +30,5 @@ export function createTorchflowerSupport(system) {
             // Native destruction uses the block's existing vanilla-flower loot.
             block.dimension.runCommand(`setblock ${x} ${y} ${z} air destroy`);
         },
-    });
-}
-
-export function observePiston(support, event) {
-    const facing = event.block.permutation.getState("facing_direction");
-    support.onPiston({
-        dimension: event.dimension,
-        position: event.block.location,
-        axis: AXES[facing],
-        isExpanding: event.isExpanding,
-        piston: event.piston,
     });
 }

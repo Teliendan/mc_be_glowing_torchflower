@@ -24,15 +24,15 @@
       "evidence": [
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
+          "sha256": "b0b96ac9f66e87d022bdf165b0987aab5479328a05fd2fcd9fbd019a71650fbb"
         },
         {
           "path": "torchlight_bp/blocks/torchflower.json",
-          "sha256": "e891244a861f22cbd2c2d2c6b1396deb75f537921daa7ffa9c9f7605cb157103"
+          "sha256": "1cc97964214e0fc981e57ddd1c71bd4a0a7d91f1329117c06d47ecf4954ddd02"
         },
         {
           "path": "torchlight_bp/scripts/main.js",
-          "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
+          "sha256": "202b84711e9f6aae9c22530f4d780d19e14f33f826a64b7700f73ff5c5e35f43"
         },
         {
           "path": "torchlight_bp/scripts/messages.js",
@@ -40,11 +40,11 @@
         },
         {
           "path": "torchlight_bp/scripts/support.js",
-          "sha256": "27c266f7c2815917b8b5147950228d4f8a8c0caed92d8a0f7ce35752627e4be2"
+          "sha256": "ef1de940f0390be13fc6776e44f0b330c8f5d3e19929b3ca6e431db06f7a44d0"
         },
         {
-          "path": "torchlight_bp/scripts/support_motion_service.js",
-          "sha256": "0b855c0a28bd5d2ed46fee6c010a507223e4f034768604d6f1b076ce97a20bfa"
+          "path": "torchlight_bp/scripts/support_neighbor.js",
+          "sha256": "7dc03a4f157ba2eb86fa7983eef623337d557138c112b3f109e9b44fb22bbca7"
         }
       ]
     },
@@ -75,7 +75,7 @@
       "evidence": [
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "5785f3be4fff719a94e4a8ad96715cc9c1c3c3fa03631d88a777c9a5870f6437"
+          "sha256": "b0b96ac9f66e87d022bdf165b0987aab5479328a05fd2fcd9fbd019a71650fbb"
         },
         {
           "path": "torchlight_bp/items/torchflower_kindler.json",
@@ -83,7 +83,7 @@
         },
         {
           "path": "torchlight_bp/scripts/main.js",
-          "sha256": "9daaef0693f517b642c4ae25905ef819ac2d6d693a4f577f1a2e84d884be3487"
+          "sha256": "202b84711e9f6aae9c22530f4d780d19e14f33f826a64b7700f73ff5c5e35f43"
         },
         {
           "path": "torchlight_bp/recipes/torchflower_kindler.json",

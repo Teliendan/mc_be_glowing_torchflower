@@ -44,8 +44,8 @@ export async function harness(initial = []) {
         clearRun: id => timers.delete(id) };
     class ItemStack { constructor(typeId, amount = 1) { this.typeId = typeId; this.amount = amount; } }
     class MolangVariableMap { constructor() { this.floats = {}; } setFloat(name, value) { this.floats[name] = value; } }
-    globalThis.__cropLifecycle = { world, system, message: (...args) => args, observePiston() {},
-        createTorchflowerSupport: () => ({ observe() {}, invalidate() {} }),
+    globalThis.__cropLifecycle = { world, system, message: (...args) => args,
+        createTorchflowerSupport: () => ({ check() {}, onNeighborChanged() {} }),
         BlockPermutation: { resolve: typeId => ({ typeId }) }, ItemStack, MolangVariableMap,
         BlockVolume: class { constructor(from, to) { this.from = from; this.to = to; } } };
     const source = readFileSync(new URL("../torchlight_bp/scripts/main.js", import.meta.url), "utf8")

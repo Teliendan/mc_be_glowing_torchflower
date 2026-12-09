@@ -1,6 +1,6 @@
 import { message } from "./messages.js";
 import { world, system, BlockPermutation, BlockVolume, ItemStack, MolangVariableMap } from "@minecraft/server";
-import { createTorchflowerSupport, observePiston } from "./support.js";
+import { createTorchflowerSupport } from "./support.js";
 
 // ---------------------------------------------------------------------------
 // Glowing Torchflower
@@ -30,12 +30,10 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
         onUseOn({ source }) { useKindler(source); },
     });
     blockComponentRegistry.registerCustomComponent("torchlight:support", {
-        onPlace({ block }) { flowerSupport.observe(block, { reset: true }); },
-        onRandomTick({ block }) { flowerSupport.tick(block); },
-        onBreak({ block }) { flowerSupport.invalidate(block.dimension, block.location); },
+        onPlace({ block }) { flowerSupport.check(block); },
+        onNeighborChanged(event) { flowerSupport.onNeighborChanged(event); },
     });
 });
-world.afterEvents.pistonActivate.subscribe((event) => observePiston(flowerSupport, event));
 
 const CROPS_PROP     = "torchlight:pending_crops";  // persisted across reloads
 const MIGRATED_PROP  = "torchlight:migrated_v1";    // one-time first-run migration flag
@@ -117,11 +115,10 @@ function enrollCrops(positions, dimensionId) {
 
 function makeGlowing(block) {
     block.setPermutation(BlockPermutation.resolve(GLOWING_FLOWER));
-    flowerSupport.observe(block, { reset: true });
 }
 
 // 1) Player places a torchflower -> swap immediately. Soil loss is native (placement
-//    filter); the flower's own break, fire or explosion runs its onBreak.
+//    filter); a departing or replaced soil is handled by minecraft:neighbor_change (support.js).
 world.afterEvents.playerPlaceBlock.subscribe((e) => {
     const block = e.block;
     if (block.typeId === VANILLA_FLOWER) {

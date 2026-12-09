@@ -4,7 +4,7 @@
     "crops": ["crop_lifecycle.mjs"],
     "kindler": ["kindler.mjs"],
     "soils": ["flower_soils.mjs"],
-    "support": ["support_motion.mjs"]
+    "support": ["support_neighbor.mjs"]
   },
   "support_files": { "harness.mjs": "Shared counting mock of the Script API for main.js, imported by crop_lifecycle.mjs and kindler.mjs" }
 }
