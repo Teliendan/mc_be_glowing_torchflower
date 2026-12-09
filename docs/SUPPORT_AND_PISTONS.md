@@ -1,8 +1,10 @@
 # Torchflower support and pistons
 
 Owner accepted the feature on 2026-10-09 (Bedrock 1.26.52, script service). Redesigned 2026-12-10 for Bedrock 1.26.70
-(`@minecraft/server` 2.12.0): the release of `minecraft:neighbor_change` replaced the script service. The redesign is
-documented and unit tested, not yet checked in game.
+(`@minecraft/server` 2.12.0): the release of `minecraft:neighbor_change` replaced the script service. Verified in game
+by the owner (1.26.70, 2026-12-10): clean Content Log; a piston pushing a second grass under the flower pops it once;
+a sticky piston pulling the soil pops it at once; a piston moving a neighbouring block leaves it; hand, TNT, water and
+stone/sand placement as before.
 
 Flowers pop when pushed by a piston or when their original soil moves, even if another valid soil replaces it. Native
 floor support accepts grass, dirt, coarse dirt, podzol, rooted dirt (`dirt_with_roots`), moss, mud, farmland, mycelium
