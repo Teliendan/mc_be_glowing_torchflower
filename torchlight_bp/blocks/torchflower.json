@@ -33,6 +33,9 @@
         }
       },
       "minecraft:collision_box": false,
+      "minecraft:support": {
+        "shape": "stair"
+      },
       "minecraft:selection_box": {
         "origin": [
           -6,

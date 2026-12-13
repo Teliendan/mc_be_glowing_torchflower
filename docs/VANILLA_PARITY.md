@@ -14,6 +14,9 @@ Target Bedrock 1.26.52 / Script API 2.8.0. History: see git (inspection narrativ
 - The `/scriptevent` command needs cheats (turning cheats on disables achievements), so it is developer-only and is in no player text.
 - Soils: eleven soils in both the block `placement_filter` and `support.js` SOILS (includes mycelium, muddy mangrove roots;
   pale moss block added 2026-11-21 after the owner saw it hold vanilla flowers).
+- Support given: none, like vanilla `minecraft:torchflower` (engine sweep, game 1.26.70, 2026-12-13: vanilla refuses
+  torch, lantern, button, leaf litter and rail on every face). A custom block without `minecraft:support` gives full
+  support, so the flower declares `"minecraft:support": {"shape": "stair"}` with no stair states (owner 2026-12-13).
 - Fire: catch 30 / destroy 100 (Bedrock one-block-flower row). Water pops it (WATER.md). Pistons and soil motion: SUPPORT_AND_PISTONS.md.
 
 ## Owner decisions

@@ -24,15 +24,15 @@
       "evidence": [
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "b0b96ac9f66e87d022bdf165b0987aab5479328a05fd2fcd9fbd019a71650fbb"
+          "sha256": "78b1a912d13a8de06f265ac7904592d57e872bc223fb6bffa58e83f2308d1577"
         },
         {
           "path": "torchlight_bp/blocks/torchflower.json",
-          "sha256": "1cc97964214e0fc981e57ddd1c71bd4a0a7d91f1329117c06d47ecf4954ddd02"
+          "sha256": "8e34396f26c9c7910bfc08d0bb48fc791135fa168f878ca44a0bdb92f1c40470"
         },
         {
           "path": "torchlight_bp/scripts/main.js",
-          "sha256": "202b84711e9f6aae9c22530f4d780d19e14f33f826a64b7700f73ff5c5e35f43"
+          "sha256": "b036d70360ccfb4114f420d11d65905f6a403b002cac6852c674c8140683375d"
         },
         {
           "path": "torchlight_bp/scripts/messages.js",
@@ -75,7 +75,7 @@
       "evidence": [
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "b0b96ac9f66e87d022bdf165b0987aab5479328a05fd2fcd9fbd019a71650fbb"
+          "sha256": "78b1a912d13a8de06f265ac7904592d57e872bc223fb6bffa58e83f2308d1577"
         },
         {
           "path": "torchlight_bp/items/torchflower_kindler.json",
@@ -83,7 +83,7 @@
         },
         {
           "path": "torchlight_bp/scripts/main.js",
-          "sha256": "202b84711e9f6aae9c22530f4d780d19e14f33f826a64b7700f73ff5c5e35f43"
+          "sha256": "b036d70360ccfb4114f420d11d65905f6a403b002cac6852c674c8140683375d"
         },
         {
           "path": "torchlight_bp/recipes/torchflower_kindler.json",
