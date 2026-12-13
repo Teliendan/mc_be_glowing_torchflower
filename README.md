@@ -15,7 +15,7 @@ Torchflowers glow as bright as a torch. Otherwise the flower stays close to vani
 - **Still a torchflower:** breaking a glowing flower drops a normal torchflower. Dye, suspicious stew, composting, sniffer drops and trading stay vanilla. Bees are the exception: they ignore a glowing torchflower (see Known issues).
 - **Vanilla rules:** the flower grows on the same soils as before, pops when its soil is removed or moved by a piston, pops in water and burns in lava.
 - **Vibrant Visuals:** with Vibrant Visuals on, the flame-coloured petals of the glowing torchflower shine like a torch.
-- **Languages:** English, Czech, German, French, Polish, Spanish (Spain and Mexico) and Portuguese (Portugal and Brazil). The translations are AI drafts; corrections are welcome.
+- **Languages:** English, Czech, German, French, Polish, Spanish (Spain and Mexico) and Portuguese (Portugal and Brazil). It follows your game's language.
 
 ## Install
 
@@ -43,6 +43,7 @@ Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral
 
 - Code written with AI coding agents, directed and tested by Teliendan.
 - The flower's texture is Minecraft's own torchflower sprite.
+- **Translations** into Czech, German, French, Polish, Spanish and Portuguese are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language: the Torchflower keeps its game name in Czech, *Zázvor okrasný*. The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=glowing-torchflower&type=translation&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
 
 ## Disclaimer
 
