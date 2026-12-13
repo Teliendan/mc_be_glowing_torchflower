@@ -357,5 +357,4 @@ world.afterEvents.playerSpawn.subscribe((e) => {
 
 world.afterEvents.worldLoad.subscribe(() => {
     syncCropTimer(getCrops());
-    console.log("[Torchlight] Glowing Torchflower active (light 14).");
 });
