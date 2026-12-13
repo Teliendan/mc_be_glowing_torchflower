@@ -2,6 +2,18 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.9.1 (2026-12-14)
+
+### Changed
+
+- The pack icon now shows the Glowing Torchflower in 3D on a new, darker background shared with our other add-ons.
+- Now needs Minecraft Bedrock 1.26.70 or newer.
+- A flower now pops the moment its soil is pushed away, removed or replaced, including by a piston, instead of a moment later. It uses the new block-change detection from Minecraft 1.26.70, so the add-on also does less work in the background.
+
+### Fixed
+
+- Like the vanilla torchflower, a Glowing Torchflower no longer holds torches, lanterns, buttons, rails or leaf litter.
+
 ## 0.9.0 (2026-11-29)
 
 ### Initial release

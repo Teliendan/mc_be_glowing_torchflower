@@ -153,7 +153,7 @@
       },
       {
         "path": "torchlight_bp/manifest.json",
-        "sha256": "86035e068f165556805e4df0cc94afee461d521dbc8d1fb80fad39f2c9edd8c7"
+        "sha256": "e7cd6c65fa139233f4a84f6f00ce421c53223d9c4f2c320c919f002e75ff0bd3"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
