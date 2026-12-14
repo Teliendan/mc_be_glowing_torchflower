@@ -71,9 +71,9 @@
           }
         },
         "pack.description": {
-          "source": "Glowing Torchflower behavior pack: makes torchflowers emit light at level 14.",
+          "source": "Updates & wiki: teliendan.com · Glowing Torchflower behavior pack: makes torchflowers emit light at level 14.",
           "context": {
-            "meaning": "Pack title or description for torchlight_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for torchlight_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "torchlight_bp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -83,43 +83,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Svítící zázvor okrasný – balíček chování: zázvor okrasný vydává světlo úrovně 14.",
-              "based_on": "051f7d7f8d0bbcdd474cf12063bddd8bc15c2b904220ae75b81c8ccbf3a3ecc9",
+              "text": "Aktualizace a wiki: teliendan.com · Svítící zázvor okrasný – balíček chování: zázvor okrasný vydává světlo úrovně 14.",
+              "based_on": "8e17f72dcdf3c7d5856c997d41d86dad134e30bb3d5ba99254d8fe257ea4347e",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Bastón de emperador luminoso – pack de comportamientos: hace que los bastones de emperador emitan luz de nivel 14.",
-              "based_on": "051f7d7f8d0bbcdd474cf12063bddd8bc15c2b904220ae75b81c8ccbf3a3ecc9",
+              "text": "Actualizaciones y wiki: teliendan.com · Bastón de emperador luminoso – pack de comportamientos: hace que los bastones de emperador emitan luz de nivel 14.",
+              "based_on": "8e17f72dcdf3c7d5856c997d41d86dad134e30bb3d5ba99254d8fe257ea4347e",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Anflorcha luminosa – pack de comportamiento: las anflorchas emiten luz de nivel 14.",
-              "based_on": "051f7d7f8d0bbcdd474cf12063bddd8bc15c2b904220ae75b81c8ccbf3a3ecc9",
+              "text": "Actualizaciones y wiki: teliendan.com · Anflorcha luminosa – pack de comportamiento: las anflorchas emiten luz de nivel 14.",
+              "based_on": "8e17f72dcdf3c7d5856c997d41d86dad134e30bb3d5ba99254d8fe257ea4347e",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Flor-de-Tocha Luminosa – pack de comportamento: as Flores-de-Tocha passam a emitir luz de nível 14.",
-              "based_on": "051f7d7f8d0bbcdd474cf12063bddd8bc15c2b904220ae75b81c8ccbf3a3ecc9",
+              "text": "Atualizações e wiki: teliendan.com · Flor-de-Tocha Luminosa – pack de comportamento: as Flores-de-Tocha passam a emitir luz de nível 14.",
+              "based_on": "8e17f72dcdf3c7d5856c997d41d86dad134e30bb3d5ba99254d8fe257ea4347e",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Plantocha luminosa – pacote de comportamento: faz as plantochas brilharem com luz de nível 14.",
-              "based_on": "051f7d7f8d0bbcdd474cf12063bddd8bc15c2b904220ae75b81c8ccbf3a3ecc9",
+              "text": "Atualizações e wiki: teliendan.com · Plantocha luminosa – pacote de comportamento: faz as plantochas brilharem com luz de nível 14.",
+              "based_on": "8e17f72dcdf3c7d5856c997d41d86dad134e30bb3d5ba99254d8fe257ea4347e",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Leuchtende Fackelblume – Verhaltenspaket: Fackelblumen leuchten mit Lichtstufe 14.",
-              "based_on": "051f7d7f8d0bbcdd474cf12063bddd8bc15c2b904220ae75b81c8ccbf3a3ecc9",
+              "text": "Updates und Wiki: teliendan.com · Leuchtende Fackelblume – Verhaltenspaket: Fackelblumen leuchten mit Lichtstufe 14.",
+              "based_on": "8e17f72dcdf3c7d5856c997d41d86dad134e30bb3d5ba99254d8fe257ea4347e",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Torche-fleur lumineuse – pack de comportement : les torches-fleurs émettent une lumière de niveau 14.",
-              "based_on": "051f7d7f8d0bbcdd474cf12063bddd8bc15c2b904220ae75b81c8ccbf3a3ecc9",
+              "text": "Mises à jour et wiki : teliendan.com · Torche-fleur lumineuse – pack de comportement : les torches-fleurs émettent une lumière de niveau 14.",
+              "based_on": "8e17f72dcdf3c7d5856c997d41d86dad134e30bb3d5ba99254d8fe257ea4347e",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Świecąca etlingera wyniosła – paczka zachowań: etlingery wyniosłe dają światło o poziomie 14.",
-              "based_on": "051f7d7f8d0bbcdd474cf12063bddd8bc15c2b904220ae75b81c8ccbf3a3ecc9",
+              "text": "Aktualizacje i wiki: teliendan.com · Świecąca etlingera wyniosła – paczka zachowań: etlingery wyniosłe dają światło o poziomie 14.",
+              "based_on": "8e17f72dcdf3c7d5856c997d41d86dad134e30bb3d5ba99254d8fe257ea4347e",
               "status": "ai-draft"
             }
           }
@@ -638,9 +638,9 @@
           }
         },
         "pack.description": {
-          "source": "Glowing Torchflower resource pack: glowing torchflower model, texture and text.",
+          "source": "Updates & wiki: teliendan.com · Glowing Torchflower resource pack: glowing torchflower model, texture and text.",
           "context": {
-            "meaning": "Pack title or description for torchlight_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for torchlight_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "torchlight_rp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -650,43 +650,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Svítící zázvor okrasný – balíček zdrojů: model, textura a texty svítícího zázvoru okrasného.",
-              "based_on": "9a830104315b53f04b170041b113b12341c52084c0a2c47a77e3cb3f0547117a",
+              "text": "Aktualizace a wiki: teliendan.com · Svítící zázvor okrasný – balíček zdrojů: model, textura a texty svítícího zázvoru okrasného.",
+              "based_on": "c177cc30c107430f8c7b3bf7f63ae4523992fedbb4cddf5e1cf2f4f7f18e34a2",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Bastón de emperador luminoso – paquete de recursos: modelo, textura y textos del bastón de emperador luminoso.",
-              "based_on": "9a830104315b53f04b170041b113b12341c52084c0a2c47a77e3cb3f0547117a",
+              "text": "Actualizaciones y wiki: teliendan.com · Bastón de emperador luminoso – paquete de recursos: modelo, textura y textos del bastón de emperador luminoso.",
+              "based_on": "c177cc30c107430f8c7b3bf7f63ae4523992fedbb4cddf5e1cf2f4f7f18e34a2",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Anflorcha luminosa – pack de recursos: modelo, textura y textos de la anflorcha luminosa.",
-              "based_on": "9a830104315b53f04b170041b113b12341c52084c0a2c47a77e3cb3f0547117a",
+              "text": "Actualizaciones y wiki: teliendan.com · Anflorcha luminosa – pack de recursos: modelo, textura y textos de la anflorcha luminosa.",
+              "based_on": "c177cc30c107430f8c7b3bf7f63ae4523992fedbb4cddf5e1cf2f4f7f18e34a2",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Flor-de-Tocha Luminosa – pack de recursos: modelo, textura e textos da Flor-de-Tocha luminosa.",
-              "based_on": "9a830104315b53f04b170041b113b12341c52084c0a2c47a77e3cb3f0547117a",
+              "text": "Atualizações e wiki: teliendan.com · Flor-de-Tocha Luminosa – pack de recursos: modelo, textura e textos da Flor-de-Tocha luminosa.",
+              "based_on": "c177cc30c107430f8c7b3bf7f63ae4523992fedbb4cddf5e1cf2f4f7f18e34a2",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Plantocha luminosa – pacote de recursos: modelo, textura e textos da plantocha luminosa.",
-              "based_on": "9a830104315b53f04b170041b113b12341c52084c0a2c47a77e3cb3f0547117a",
+              "text": "Atualizações e wiki: teliendan.com · Plantocha luminosa – pacote de recursos: modelo, textura e textos da plantocha luminosa.",
+              "based_on": "c177cc30c107430f8c7b3bf7f63ae4523992fedbb4cddf5e1cf2f4f7f18e34a2",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Leuchtende Fackelblume – Ressourcenpaket: Modell, Textur und Texte der leuchtenden Fackelblume.",
-              "based_on": "9a830104315b53f04b170041b113b12341c52084c0a2c47a77e3cb3f0547117a",
+              "text": "Updates und Wiki: teliendan.com · Leuchtende Fackelblume – Ressourcenpaket: Modell, Textur und Texte der leuchtenden Fackelblume.",
+              "based_on": "c177cc30c107430f8c7b3bf7f63ae4523992fedbb4cddf5e1cf2f4f7f18e34a2",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Torche-fleur lumineuse – pack de ressources : modèle, texture et textes de la torche-fleur lumineuse.",
-              "based_on": "9a830104315b53f04b170041b113b12341c52084c0a2c47a77e3cb3f0547117a",
+              "text": "Mises à jour et wiki : teliendan.com · Torche-fleur lumineuse – pack de ressources : modèle, texture et textes de la torche-fleur lumineuse.",
+              "based_on": "c177cc30c107430f8c7b3bf7f63ae4523992fedbb4cddf5e1cf2f4f7f18e34a2",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Świecąca etlingera wyniosła – paczka zasobów: model, tekstura i teksty świecącej etlingery wyniosłej.",
-              "based_on": "9a830104315b53f04b170041b113b12341c52084c0a2c47a77e3cb3f0547117a",
+              "text": "Aktualizacje i wiki: teliendan.com · Świecąca etlingera wyniosła – paczka zasobów: model, tekstura i teksty świecącej etlingery wyniosłej.",
+              "based_on": "c177cc30c107430f8c7b3bf7f63ae4523992fedbb4cddf5e1cf2f4f7f18e34a2",
               "status": "ai-draft"
             }
           }
