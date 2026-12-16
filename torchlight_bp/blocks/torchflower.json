@@ -21,6 +21,7 @@
           }
         ]
       },
+      "minecraft:map_color": "#007c00",
       "minecraft:light_dampening": 0,
       "minecraft:light_emission": 14,
       "minecraft:geometry": "geometry.torchflower",
