@@ -2,7 +2,7 @@
   {
     "featureId": "torchlight:torchflower",
     "id": "torchlight:torchflower/place",
-    "text": "Place a normal torchflower wherever a flower can go, such as grass, dirt or farmland, and it glows. Torchflowers you plant grow as usual and glow once grown.",
+    "text": "Place a normal torchflower wherever a flower can go, such as grass, dirt or farmland, and it glows. Torchflowers you plant grow as usual and glow once grown. With Vibrant Visuals on, it casts warm torch-yellow light with shadows, like a torch.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -27,6 +27,10 @@
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
         "sha256": "7dc03a4f157ba2eb86fa7983eef623337d557138c112b3f109e9b44fb22bbca7"
+      },
+      {
+        "path": "torchlight_rp/local_lighting/local_lighting.json",
+        "sha256": "cee3ed95afb5ecac8ed0d85ef0b1cc4e504a55c595525051c360845c63ce7707"
       }
     ]
   },

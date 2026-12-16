@@ -1,0 +1,9 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:local_light_settings": {
+    "torchlight:torchflower": {
+      "light_color": "#EFE39D",
+      "light_type": "point_light"
+    }
+  }
+}
