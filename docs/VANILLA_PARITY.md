@@ -61,3 +61,12 @@ Source review against the 26.60 changelog and API 2.11.0 / 2.12.0-beta declarati
 - Crop list: kept in memory (loaded once at worldLoad, written to the dynamic property only when it changes). Checker call: <= 32 chunk checks + <= 32 `getBlock`, no JSON parse (was: parse + one read per tracked crop, every second).
 - Sweep / setup migration: a job step is one filtered column query plus at most 16 glow swaps, then it yields (was: every hit of the column in one step, up to 256 writes).
 - Not measured in game (no DIAG build); the counts come from the counting mock. Tracking many crops at once (sweep end) is one dedupe pass plus one property write.
+
+## Gaps found in the vanilla audit (2026-12-16, game 1.26.70; offline tests only, not seen in game)
+
+- **Kindler arm swing:** every accepted use plays `animation.torchlight.swing` (RP `animations/swing.animation.json`, written by
+  `.claude/skills/bedrock-scripting/scripts/gen_swing_animation.py`), also when no flower is found, like the ring and the sound. Other
+  players and F5 see it, the own first-person view does not. The item has no component that swings natively.
+- **Creative pick-block: no change.** The owner's check T3 ("Pick-block on the flower -> vanilla torchflower item", Bedrock 1.26.52) was
+  reported OK on 2026-10-25. Both items are named "Torchflower", so a raw block item could have been missed there (a dyed Starstone letter
+  gave one on 1.26.65); the raw item would not fit into a flower pot. If it turns up: the `registerPickFix` pattern in Starstone's `neonLetters.js`.

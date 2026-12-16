@@ -64,10 +64,11 @@ export async function harness(initial = []) {
     const player = {dimension, location:{x:0,y:0,z:0},sendMessage(m){messages.push(m);}};
     // A player with an inventory (full when `slots` items are in it), a property bag, an action bar and a cooldown log.
     const makePlayer = (id, { slots = 36, at = { x: 0, y: 0, z: 0 } } = {}) => {
-        const own = new Map(), items = [], bars = [], cooldowns = [];
+        const own = new Map(), items = [], bars = [], cooldowns = [], swings = [];
         const container = { addItem(stack) { if (items.length >= slots) return stack; items.push(stack); } };
-        return { id, dimension, location: at, items, bars, cooldowns, sendMessage(m) { messages.push(m); },
+        return { id, dimension, location: at, items, bars, cooldowns, swings, sendMessage(m) { messages.push(m); },
             onScreenDisplay: { setActionBar(m) { bars.push(m); } },
+            playAnimation(name) { swings.push(name); },
             startItemCooldown(category, ticks) { cooldowns.push({ category, ticks }); },
             getDynamicProperty: name => own.get(name), setDynamicProperty: (name, value) => own.set(name, value),
             getComponent: name => name === "inventory" ? { container } : undefined };

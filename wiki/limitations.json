@@ -6,15 +6,15 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "4f02c106f5dcf37a0d2c60fddebe5aac26ce47a80c52193e4e4d8b4b6afeb439"
+        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "8e34396f26c9c7910bfc08d0bb48fc791135fa168f878ca44a0bdb92f1c40470"
+        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "b036d70360ccfb4114f420d11d65905f6a403b002cac6852c674c8140683375d"
+        "sha256": "c8360b7c27aa1bcdbb2aba4c27f82c1c7a67affd08739e557324d7edac986890"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
@@ -37,15 +37,15 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "4f02c106f5dcf37a0d2c60fddebe5aac26ce47a80c52193e4e4d8b4b6afeb439"
+        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "8e34396f26c9c7910bfc08d0bb48fc791135fa168f878ca44a0bdb92f1c40470"
+        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "b036d70360ccfb4114f420d11d65905f6a403b002cac6852c674c8140683375d"
+        "sha256": "c8360b7c27aa1bcdbb2aba4c27f82c1c7a67affd08739e557324d7edac986890"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
@@ -68,15 +68,15 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "4f02c106f5dcf37a0d2c60fddebe5aac26ce47a80c52193e4e4d8b4b6afeb439"
+        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "8e34396f26c9c7910bfc08d0bb48fc791135fa168f878ca44a0bdb92f1c40470"
+        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "b036d70360ccfb4114f420d11d65905f6a403b002cac6852c674c8140683375d"
+        "sha256": "c8360b7c27aa1bcdbb2aba4c27f82c1c7a67affd08739e557324d7edac986890"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
@@ -99,11 +99,11 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "4f02c106f5dcf37a0d2c60fddebe5aac26ce47a80c52193e4e4d8b4b6afeb439"
+        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "b036d70360ccfb4114f420d11d65905f6a403b002cac6852c674c8140683375d"
+        "sha256": "c8360b7c27aa1bcdbb2aba4c27f82c1c7a67affd08739e557324d7edac986890"
       }
     ]
   }

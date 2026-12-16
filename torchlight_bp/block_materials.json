@@ -3,7 +3,14 @@
   "blocks": {
     "torchlight:torchflower": {
       "profile": "torchflower",
-      "harvest": "Existing flower drops and script lifecycle; any tool."
+      "harvest": "Existing flower drops and script lifecycle; any tool.",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:torchflower",
+          "absent": true,
+          "source": "Default harp: not among the note block instrument blocks (CloudburstMC/Nukkit BlockNoteblock.java, PowerNukkitX BlockNoteblock.java, AllayMC/Allay Instrument.fromBlockBelow, read 2026-12-16)."
+        }
+      }
     }
   }
 }

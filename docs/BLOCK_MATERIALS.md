@@ -6,3 +6,6 @@ lava_flammable keeps the default of no adjacent-lava ignition.
 
 Source: Bedrock one-block-flower row of the Fire spread table (Nov 2025 archive). Not observed in game; flowing
 lava still needs a native comparison. Standard: `.claude/skills/bedrock-blocks/references/materials.md`.
+
+Note block instrument: none on purpose (2026-12-16). Vanilla flowers are in no instrument group, so a note block above plays the default harp.
+Recorded in `torchlight_bp/block_materials.json`.

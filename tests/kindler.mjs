@@ -137,6 +137,12 @@ console.log("PASS gift: once per player, dropped when the inventory is full, ind
     assert.equal(h.jobsStarted, 3 + 4, "held for 100 more ticks: one sweep per second");
     assert.equal(a.cooldowns.length, 6, "the hotbar cooldown starts with each accepted use (ticks 100, 120, 140, 160, 180, 200)");
     assert.ok(a.cooldowns.every(c => c.category === "torchlight:kindler" && c.ticks === 20));
+    assert.deepEqual(a.swings, Array(6).fill("animation.torchlight.swing"), "one arm swing per accepted use, none for a debounced one");
+    const swing = JSON.parse(readFileSync(new URL("../torchlight_rp/animations/swing.animation.json", import.meta.url), "utf8"));
+    assert.ok(a.swings[0] in swing.animations, "the resource pack has the swing");
+    // No component of the item swings on its own, so the scripted swing is the only one (bedrock-scripting arm-swing.md).
+    const { components } = JSON.parse(readFileSync(new URL("../torchlight_bp/items/torchflower_kindler.json", import.meta.url), "utf8"))["minecraft:item"];
+    for (const native of ["throwable", "projectile", "entity_placer", "block_placer"]) assert.ok(!(`minecraft:${native}` in components), native);
     h.fire("playerLeave", { playerId: "a" }); at(h, 220); use(h, a);
     assert.equal(h.jobsStarted, 8, "tick 220 is due again; the leave handler only drops the stored tick");
 }

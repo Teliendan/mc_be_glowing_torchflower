@@ -290,6 +290,10 @@ const KINDLER_COOLDOWN_CATEGORY = "torchlight:kindler";
 const KINDLER_DEBOUNCE_TICKS = 20;
 const KINDLER_EFFECT_SECONDS = 0.8;
 const KINDLER_SOUND = "chime.amethyst_block";
+// Scripted arm swing (RP animations/swing.animation.json): a custom component's use has no native one. Others and F5 see
+// it, the player's own first-person view does not (bedrock-scripting arm-swing.md).
+const KINDLER_SWING = "animation.torchlight.swing";
+const KINDLER_SWING_OPTIONS = { controller: "torchlight.swing", stopExpression: "query.all_animations_finished", blendOutTime: 0 };
 const lastKindlerUse = new Map();   // player id -> system.currentTick of the last accepted use
 
 function useKindler(player) {
@@ -299,6 +303,7 @@ function useKindler(player) {
     lastKindlerUse.set(player.id, now);
     fx(() => player.startItemCooldown(KINDLER_COOLDOWN_CATEGORY, KINDLER_DEBOUNCE_TICKS));  // hotbar overlay
     kindlerEffect(player);
+    fx(() => player.playAnimation(KINDLER_SWING, KINDLER_SWING_OPTIONS));
     sweepAround(player, KINDLER_SWEEP);
 }
 
