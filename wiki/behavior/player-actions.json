@@ -26,7 +26,7 @@
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
-        "sha256": "7dc03a4f157ba2eb86fa7983eef623337d557138c112b3f109e9b44fb22bbca7"
+        "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
       },
       {
         "path": "torchlight_rp/local_lighting/local_lighting.json",
@@ -61,7 +61,7 @@
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
-        "sha256": "7dc03a4f157ba2eb86fa7983eef623337d557138c112b3f109e9b44fb22bbca7"
+        "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
       }
     ]
   },
@@ -92,7 +92,7 @@
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
-        "sha256": "7dc03a4f157ba2eb86fa7983eef623337d557138c112b3f109e9b44fb22bbca7"
+        "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
       }
     ]
   },
@@ -123,7 +123,7 @@
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
-        "sha256": "7dc03a4f157ba2eb86fa7983eef623337d557138c112b3f109e9b44fb22bbca7"
+        "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
       }
     ]
   },

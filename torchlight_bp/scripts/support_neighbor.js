@@ -1,8 +1,8 @@
 // Native neighbour-change support survival (Minecraft 26.70, minecraft:neighbor_change + onNeighborChanged).
-// Replaces support_motion_service.js: no records, no reverse index, no timers, no pistonActivate, no random tick.
+// No records, no reverse index, no timers, no pistonActivate, no random tick.
 // Pure module (no @minecraft/server import); the mod injects describe/read/remove/runJob. Canonical copy in
 // tools/shared/ (registry mods.json "shared"); the mods vendor it byte for byte (.\mods sync-shared).
-// Rules (plan temp/update-26.70/neighbor-plan.md C1; documented, not yet checked in game):
+// Rules ([in game] 1.26.70):
 //  1 an event matters only when a changed direction is the cell of one of describe(block).supports
 //  2 departure: the support cell became moving_block / a piston head (and was not already) -> remove, even when a
 //    valid block replaces it (vanilla dust/torch parity)
