@@ -22,7 +22,6 @@ RP = MOD / 'torchlight_rp'
 PACKS = ('torchlight_bp', 'torchlight_rp')
 FLAME = (255, 160, 60)
 YAW = -22     # owner-approved prototype view: flame broad, both planes in view (at -45, the Vending view, one is edge-on)
-SCALE = 12.5  # pixels per texel: the plant fills about 70 % of the icon
 
 
 def build():
@@ -33,13 +32,14 @@ def build():
     quads = pi.geometry_faces(geo, {'*': {'asset': 'torchflower', 'renderMethod': material['render_method'],
                                           'faceDimming': material.get('face_dimming', True)}},
                               {'torchflower': texture})
-    camera = pi.Camera(YAW, SCALE).placed(pi.all_points(quads))
+    scale = pi.fit_scale(quads, YAW)
+    camera = pi.Camera(YAW, scale).placed(pi.all_points(quads))
     img = pi.background(pi.ACCENTS['glowing_torchflower'])
     flame = camera.project((0, 13.5, 0))
     pi.halo(img, flame[:2], FLAME, 90)
     base = camera.project((0, 0, 0))
     left, _, right, _ = camera.box(pi.all_points(quads))
-    pi.shadow_ellipse(img, base[0], base[1], (right - left) * 0.3, SCALE * 1.6)
+    pi.shadow_ellipse(img, base[0], base[1], (right - left) * 0.3, scale * 1.6)
     pi.Canvas(img).draw(quads, camera)
     pi.check(img)
     return img
