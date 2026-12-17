@@ -6,7 +6,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
+        "sha256": "de01a4e643436ea2ad415e371ae3c028834749ec0fcd9fc17ae67dbf9f60d0d1"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
@@ -37,7 +37,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
+        "sha256": "de01a4e643436ea2ad415e371ae3c028834749ec0fcd9fc17ae67dbf9f60d0d1"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
@@ -68,7 +68,7 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
+        "sha256": "de01a4e643436ea2ad415e371ae3c028834749ec0fcd9fc17ae67dbf9f60d0d1"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
@@ -97,10 +97,6 @@
     "id": "torchlight:torchflower/large-farm",
     "text": "On a large torchflower farm, a grown crop can take a few seconds to start glowing. A farm of 200 crops can take up to about 7 seconds.",
     "evidence": [
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
-      },
       {
         "path": "torchlight_bp/scripts/main.js",
         "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"

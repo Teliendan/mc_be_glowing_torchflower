@@ -5,10 +5,6 @@
     "text": "Place a normal torchflower wherever a flower can go, such as grass, dirt or farmland, and it glows. Torchflowers you plant grow as usual and glow once grown. With Vibrant Visuals on, it casts warm torch-yellow light with shadows, like a torch.",
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
-      },
-      {
         "path": "torchlight_bp/blocks/torchflower.json",
         "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
       },
@@ -40,10 +36,6 @@
     "text": "A torchflower that stays unlit (planted before the add-on, grown from seeds a farmer villager planted, or placed by a command or structure) lights up when you use a Torchflower Kindler within 16 blocks of it. Growing crops it finds glow once they are grown.",
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
-      },
-      {
         "path": "torchlight_bp/blocks/torchflower.json",
         "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
       },
@@ -71,10 +63,6 @@
     "text": "Breaking the glowing flower returns one ordinary torchflower. Its dye, stew, composting and item uses remain ordinary torchflower uses.",
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
-      },
-      {
         "path": "torchlight_bp/blocks/torchflower.json",
         "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
       },
@@ -93,6 +81,10 @@
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
         "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
+      },
+      {
+        "path": "torchlight_bp/loot_tables/blocks/torchflower.json",
+        "sha256": "168617623370d5e0e5d889900ea541e45105895628aad60b7b308d25f9cfa35e"
       }
     ]
   },
@@ -101,10 +93,6 @@
     "id": "torchlight:torchflower/support",
     "text": "Water or a moving support breaks the flower and drops the ordinary flower item.",
     "evidence": [
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
-      },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
         "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
@@ -133,10 +121,6 @@
     "text": "Hold it and use it (right-click, or tap on a touch screen) to light every unlit torchflower within 16 blocks of you in every direction, through glass and walls. Growing torchflower crops in range will glow once they are grown. Sparks spread out from your feet with a soft chime, and the result shows above your hotbar. You can use it once a second; it is never used up.",
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
-      },
-      {
         "path": "torchlight_bp/items/torchflower_kindler.json",
         "sha256": "f6c50fb18a9610f8ec464a7dc2f2275bd5d537fec50e63be075c97dac2fc5c3c"
       },
@@ -151,10 +135,6 @@
     "id": "torchlight:torchflower_kindler/setting",
     "text": "Setting \"Torchflower Kindler: show the reach as a sphere\": find it under edit world, then the add-on's settings. Off (the default) shows a ring of sparks spreading over the ground; on shows a sphere that also shows how far the reach goes up and down. It only changes how the use looks; the reach stays 16 blocks. It takes effect from the next use.",
     "evidence": [
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
-      },
       {
         "path": "torchlight_bp/manifest.json",
         "sha256": "e7cd6c65fa139233f4a84f6f00ce421c53223d9c4f2c320c919f002e75ff0bd3"

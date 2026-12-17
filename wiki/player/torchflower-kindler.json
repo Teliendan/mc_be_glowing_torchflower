@@ -6,10 +6,6 @@
     },
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "1bb50ee579071be7b360b3b437f1b0a64c9e1f3ed82744368fcf7bfc518319fe"
-      },
-      {
         "path": "torchlight_bp/items/torchflower_kindler.json",
         "sha256": "f6c50fb18a9610f8ec464a7dc2f2275bd5d537fec50e63be075c97dac2fc5c3c"
       },
