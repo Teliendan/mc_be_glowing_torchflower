@@ -37,7 +37,7 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRe
 
 const CROPS_PROP     = "torchlight:pending_crops";  // persisted across reloads
 const MIGRATED_PROP  = "torchlight:migrated_v1";    // one-time first-run migration flag
-const CROP_CHECK_INTERVAL = 20;                     // ticks (1s); was 100, a mature flower lit up after up to 5 s
+const CROP_CHECK_INTERVAL = 20;                     // ticks (1s); a mature flower lights up within 1 s
 const CROPS_PER_CHECK = 32;                         // crops read per interval (rotation); bounds the cost of one call
 const SWEEP_WRITES_PER_STEP = 16;                   // glow swaps per job step
 let cropTimer;
