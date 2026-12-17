@@ -2,6 +2,22 @@
 
 Player-facing changes of each published release, newest first.
 
+## 1.0.0 (2026-12-18)
+
+> ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
+
+### Changed
+
+- **Glowing Torchflower**: With Vibrant Visuals on, a glowing torchflower casts warm torch-yellow light with shadows, like a torch.
+- All internal names changed. Convert existing worlds with the world converter linked at the top before you update, or glowing flowers and Kindlers in them disappear. New worlds are not affected. ⚠
+
+### Fixed
+
+- **Glowing Torchflower**: The glowing torchflower no longer shows flickering stripes on its leaves, and it is the same size as other flowers.
+- **Glowing Torchflower**: It now shows on maps in the same green as other flowers.
+- **Torchflower Kindler**: Other players now see your arm swing when you use it.
+- Unlit torchflowers keep their original look with Vibrant Visuals; the add-on no longer changes them.
+
 ## 0.9.1 (2026-12-14)
 
 ### Changed

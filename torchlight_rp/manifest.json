@@ -6,9 +6,9 @@
         "uuid": "77800da9-874a-4e32-99a2-35ef6203ce25",
         "pack_scope": "world",
         "version": [
+            1,
             0,
-            9,
-            1
+            0
         ],
         "min_engine_version": [
             1,
@@ -31,9 +31,9 @@
         {
             "uuid": "694c0df2-57af-4886-89ea-20a069698b28",
             "version": [
+                1,
                 0,
-                9,
-                1
+                0
             ]
         }
     ],

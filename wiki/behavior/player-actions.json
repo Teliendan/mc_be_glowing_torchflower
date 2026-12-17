@@ -137,7 +137,7 @@
     "evidence": [
       {
         "path": "torchlight_bp/manifest.json",
-        "sha256": "e8667d21daaf48f0367b86b83e415eafff7c31da2f410b49da8672ca5b7e9477"
+        "sha256": "9fe54eaea94353f20aa9795ee2e9aaf91cd65192814697279bb6cfd65103ff63"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
