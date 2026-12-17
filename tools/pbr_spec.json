@@ -2,7 +2,7 @@
   "schema": 1,
   "rp": "torchlight_rp",
   "textures": {
-    "blocks/torchflower": {
+    "teliendan/glowing_torchflower/blocks/torchflower": {
       "light": 14,
       "regions": [
         {
@@ -36,7 +36,7 @@
         }
       ]
     },
-    "items/torchflower_kindler": {
+    "teliendan/glowing_torchflower/items/torchflower_kindler": {
       "regions": [
         {
           "select": {
@@ -69,7 +69,7 @@
         }
       ]
     },
-    "particle/kindler_spark": {
+    "teliendan/glowing_torchflower/particle/kindler_spark": {
       "regions": [
         {
           "select": "rest",

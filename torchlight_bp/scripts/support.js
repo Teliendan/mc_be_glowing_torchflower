@@ -1,6 +1,6 @@
 import { createNeighborSupport } from "./support_neighbor.js";
 
-export const FLOWER = "torchlight:torchflower";
+export const FLOWER = "tel_torchflower:torchflower";
 export const SOILS = new Set([
     "minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt",
     "minecraft:podzol", "minecraft:dirt_with_roots", "minecraft:moss_block",

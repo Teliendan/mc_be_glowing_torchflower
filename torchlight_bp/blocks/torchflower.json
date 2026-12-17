@@ -2,7 +2,7 @@
   "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
-      "identifier": "torchlight:torchflower",
+      "identifier": "tel_torchflower:torchflower",
       "menu_category": {
         "category": "none"
       }
@@ -24,10 +24,10 @@
       "minecraft:map_color": "#007c00",
       "minecraft:light_dampening": 0,
       "minecraft:light_emission": 14,
-      "minecraft:geometry": "geometry.torchflower",
+      "minecraft:geometry": "geometry.tel_torchflower.torchflower",
       "minecraft:material_instances": {
         "*": {
-          "texture": "torchlight:torchflower",
+          "texture": "tel_torchflower:torchflower",
           "render_method": "alpha_test",
           "face_dimming": false,
           "ambient_occlusion": 0.0
@@ -71,7 +71,7 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 0
       },
-      "minecraft:loot": "loot_tables/blocks/torchflower.json",
+      "minecraft:loot": "loot_tables/teliendan/glowing_torchflower/blocks/torchflower.json",
       "minecraft:movable": {
         "movement_type": "popped"
       },
@@ -100,7 +100,7 @@
       "minecraft:neighbor_change": {
         "neighbor_directions": ["down"]
       },
-      "torchlight:support": {}
+      "tel_torchflower:support": {}
     }
   }
 }

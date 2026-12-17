@@ -1,6 +1,6 @@
 """Build torchlight_rp's block texture from the vanilla torchflower sprite.
 
-The pack's geometry (geometry.torchflower) is the standard crossed-plane flower:
+The pack's geometry (geometry.tel_torchflower.torchflower) is the standard crossed-plane flower:
 two 16x16 quads at +/-45 degrees, both mapped uv [0,0] on a 16x16 texture. So the
 texture has to be exactly the 16x16 vanilla sprite -- no upscaling, no generated
 art, or the plant renders blurred or misaligned.
@@ -22,7 +22,7 @@ import sys
 
 VANILLA_ROOT = r"C:\mcmods\reference\vanilla\current\resource_packs"
 REL = os.path.join("textures", "blocks", "torchflower.png")
-DEST = os.path.join(MOD, "torchlight_rp", REL)
+DEST = os.path.join(MOD, "torchlight_rp", "textures", "teliendan", "glowing_torchflower", "blocks", "torchflower.png")  # never the vanilla path: that would replace the vanilla flower
 
 
 def pack_sort_key(name):

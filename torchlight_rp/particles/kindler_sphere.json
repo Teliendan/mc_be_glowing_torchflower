@@ -2,10 +2,10 @@
     "format_version": "1.10.0",
     "particle_effect": {
         "description": {
-            "identifier": "torchlight:kindler_sphere",
+            "identifier": "tel_torchflower:kindler_sphere",
             "basic_render_parameters": {
                 "material": "particles_blend",
-                "texture": "textures/particle/kindler_spark"
+                "texture": "textures/teliendan/glowing_torchflower/particle/kindler_spark"
             }
         },
         "components": {

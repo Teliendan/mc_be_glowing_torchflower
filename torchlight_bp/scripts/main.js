@@ -7,7 +7,7 @@ import { createTorchflowerSupport } from "./support.js";
 //
 // Vanilla blocks are hardcoded and cannot be given a light_emission component,
 // so we swap `minecraft:torchflower` for a visually identical custom block
-// `torchlight:torchflower` that emits light 14.
+// `tel_torchflower:torchflower` that emits light 14.
 //
 // Design goal: NO continuous world scanning. We only ever look at positions we
 // already know contain something interesting:
@@ -20,23 +20,23 @@ import { createTorchflowerSupport } from "./support.js";
 
 const VANILLA_FLOWER = "minecraft:torchflower";
 const VANILLA_CROP   = "minecraft:torchflower_crop";
-const GLOWING_FLOWER = "torchlight:torchflower";
+const GLOWING_FLOWER = "tel_torchflower:torchflower";
 const flowerSupport = createTorchflowerSupport(system);
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry }) => {
     // The Torchflower Kindler: both callbacks go to one debounced handler (see the Kindler section).
-    itemComponentRegistry.registerCustomComponent("torchlight:kindler", {
+    itemComponentRegistry.registerCustomComponent("tel_torchflower:kindler", {
         onUse({ source }) { useKindler(source); },
         onUseOn({ source }) { useKindler(source); },
     });
-    blockComponentRegistry.registerCustomComponent("torchlight:support", {
+    blockComponentRegistry.registerCustomComponent("tel_torchflower:support", {
         onPlace({ block }) { flowerSupport.check(block); },
         onNeighborChanged(event) { flowerSupport.onNeighborChanged(event); },
     });
 });
 
-const CROPS_PROP     = "torchlight:pending_crops";  // persisted across reloads
-const MIGRATED_PROP  = "torchlight:migrated_v1";    // one-time first-run migration flag
+const CROPS_PROP     = "tel_torchflower:pending_crops";  // persisted across reloads
+const MIGRATED_PROP  = "tel_torchflower:migrated_v1";    // one-time first-run migration flag
 const CROP_CHECK_INTERVAL = 20;                     // ticks (1s); a mature flower lights up within 1 s
 const CROPS_PER_CHECK = 32;                         // crops read per interval (rotation); bounds the cost of one call
 const SWEEP_WRITES_PER_STEP = 16;                   // glow swaps per job step
@@ -50,7 +50,7 @@ function syncCropTimer(list) {
 // Sweep shapes. Setup is wider than the command, since it only happens once per world:
 // 97 x 49 x 97 ~= 460k blocks, walked incrementally by system.runJob over several
 // seconds in the background. The player can keep playing while it runs.
-// `/scriptevent torchlight:sweep` needs cheats, so it is a developer tool; players use the Kindler.
+// `/scriptevent tel_torchflower:sweep` needs cheats, so it is a developer tool; players use the Kindler.
 const SETUP_SWEEP   = { shape: "box", radius: 48, height: 24, report: chatReport("setup") };
 const COMMAND_SWEEP = { shape: "box", radius: 32, height: 16, report: chatReport("sweep") };
 const KINDLER_RADIUS = 16;
@@ -285,15 +285,15 @@ const cropGrowthAt = (dim, loc) => fx(() => dim.spawnParticle("minecraft:crop_gr
 // debounce (not getCooldownTicksRemaining: the native cooldown may already have started) makes a held
 // use button start at most one sweep per second.
 
-const KINDLER_ID = "torchlight:torchflower_kindler";
-const KINDLER_COOLDOWN_CATEGORY = "torchlight:kindler";
+const KINDLER_ID = "tel_torchflower:torchflower_kindler";
+const KINDLER_COOLDOWN_CATEGORY = "tel_torchflower:kindler";
 const KINDLER_DEBOUNCE_TICKS = 20;
 const KINDLER_EFFECT_SECONDS = 0.8;
 const KINDLER_SOUND = "chime.amethyst_block";
 // Scripted arm swing (RP animations/swing.animation.json): a custom component's use has no native one. Others and F5 see
 // it, the player's own first-person view does not (bedrock-scripting arm-swing.md).
-const KINDLER_SWING = "animation.torchlight.swing";
-const KINDLER_SWING_OPTIONS = { controller: "torchlight.swing", stopExpression: "query.all_animations_finished", blendOutTime: 0 };
+const KINDLER_SWING = "animation.tel_torchflower.swing";
+const KINDLER_SWING_OPTIONS = { controller: "tel_torchflower.swing", stopExpression: "query.all_animations_finished", blendOutTime: 0 };
 const lastKindlerUse = new Map();   // player id -> system.currentTick of the last accepted use
 
 function useKindler(player) {
@@ -311,11 +311,11 @@ world.afterEvents.playerLeave.subscribe((e) => lastKindlerUse.delete(e.playerId)
 
 // The effect is a pack setting (BP manifest toggle, per world): off = ring (default), on = sphere. It is
 // re-read on every use; there is no settings-changed event. An absent or non-true value means ring.
-const KINDLER_SPHERE_SETTING = "torchlight:kindler_sphere";
+const KINDLER_SPHERE_SETTING = "tel_torchflower:kindler_sphere";
 function kindlerEffectId() {
     let sphere = false;
     try { sphere = world.getPackSettings()[KINDLER_SPHERE_SETTING] === true; } catch { /* unreadable: ring */ }
-    return sphere ? "torchlight:kindler_sphere" : "torchlight:kindler_ring";
+    return sphere ? "tel_torchflower:kindler_sphere" : "tel_torchflower:kindler_ring";
 }
 function kindlerEffect(player) {
     fx(() => {
@@ -331,16 +331,16 @@ function kindlerEffect(player) {
 // Developer command: needs cheats, so it is not mentioned in any player text.
 system.afterEvents.scriptEventReceive.subscribe((e) => {
     const player = e.sourceEntity;
-    if (e.id === "torchlight:sweep") {
+    if (e.id === "tel_torchflower:sweep") {
         if (!player) return;
         player.sendMessage(message("sweep.start"));
         sweepAround(player, COMMAND_SWEEP);
     }
-}, { namespaces: ["torchlight"] });
+}, { namespaces: ["tel_torchflower"] });
 
 // 4) First spawn: every player gets one Kindler, once; then the one-time setup sweep (once per world).
 //    The gift does not depend on the setup.
-const KINDLER_GIVEN_PROP = "torchlight:kindler_given";
+const KINDLER_GIVEN_PROP = "tel_torchflower:kindler_given";
 
 function giveKindler(player) {
     if (player.getDynamicProperty(KINDLER_GIVEN_PROP) === true) return;

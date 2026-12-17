@@ -1,7 +1,7 @@
 [
   {
-    "featureId": "torchlight:torchflower",
-    "id": "torchlight:torchflower/place",
+    "featureId": "tel_torchflower:torchflower",
+    "id": "tel_torchflower:torchflower/place",
     "text": "Place a normal torchflower wherever a flower can go, such as grass, dirt or farmland, and it glows. Torchflowers you plant grow as usual and glow once grown. With Vibrant Visuals on, it casts warm torch-yellow light with shadows, like a torch.",
     "evidence": [
       {
@@ -31,8 +31,8 @@
     ]
   },
   {
-    "featureId": "torchlight:torchflower",
-    "id": "torchlight:torchflower/sweep",
+    "featureId": "tel_torchflower:torchflower",
+    "id": "tel_torchflower:torchflower/sweep",
     "text": "A torchflower that stays unlit (planted before the add-on, grown from seeds a farmer villager planted, or placed by a command or structure) lights up when you use a Torchflower Kindler within 16 blocks of it. Growing crops it finds glow once they are grown.",
     "evidence": [
       {
@@ -58,8 +58,8 @@
     ]
   },
   {
-    "featureId": "torchlight:torchflower",
-    "id": "torchlight:torchflower/collect",
+    "featureId": "tel_torchflower:torchflower",
+    "id": "tel_torchflower:torchflower/collect",
     "text": "Breaking the glowing flower returns one ordinary torchflower. Its dye, stew, composting and item uses remain ordinary torchflower uses.",
     "evidence": [
       {
@@ -83,14 +83,14 @@
         "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
       },
       {
-        "path": "torchlight_bp/loot_tables/blocks/torchflower.json",
+        "path": "torchlight_bp/loot_tables/teliendan/glowing_torchflower/blocks/torchflower.json",
         "sha256": "168617623370d5e0e5d889900ea541e45105895628aad60b7b308d25f9cfa35e"
       }
     ]
   },
   {
-    "featureId": "torchlight:torchflower",
-    "id": "torchlight:torchflower/support",
+    "featureId": "tel_torchflower:torchflower",
+    "id": "tel_torchflower:torchflower/support",
     "text": "Water or a moving support breaks the flower and drops the ordinary flower item.",
     "evidence": [
       {
@@ -116,8 +116,8 @@
     ]
   },
   {
-    "featureId": "torchlight:torchflower_kindler",
-    "id": "torchlight:torchflower_kindler/use",
+    "featureId": "tel_torchflower:torchflower_kindler",
+    "id": "tel_torchflower:torchflower_kindler/use",
     "text": "Hold it and use it (right-click, or tap on a touch screen) to light every unlit torchflower within 16 blocks of you in every direction, through glass and walls. Growing torchflower crops in range will glow once they are grown. Sparks spread out from your feet with a soft chime, and the result shows above your hotbar. You can use it once a second; it is never used up.",
     "evidence": [
       {
@@ -131,8 +131,8 @@
     ]
   },
   {
-    "featureId": "torchlight:torchflower_kindler",
-    "id": "torchlight:torchflower_kindler/setting",
+    "featureId": "tel_torchflower:torchflower_kindler",
+    "id": "tel_torchflower:torchflower_kindler/setting",
     "text": "Setting \"Torchflower Kindler: show the reach as a sphere\": find it under edit world, then the add-on's settings. Off (the default) shows a ring of sparks spreading over the ground; on shows a sphere that also shows how far the reach goes up and down. It only changes how the use looks; the reach stays 16 blocks. It takes effect from the next use.",
     "evidence": [
       {

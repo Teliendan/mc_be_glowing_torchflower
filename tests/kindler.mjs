@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { harness } from "./harness.mjs";
 
-const KINDLER = "torchlight:torchflower_kindler", FLOWER = "minecraft:torchflower", CROP = "minecraft:torchflower_crop", GLOW = "torchlight:torchflower";
-const use = (h, player, event = "onUse") => h.itemComponents.get("torchlight:kindler")[event]({ source: player });
+const KINDLER = "tel_torchflower:torchflower_kindler", FLOWER = "minecraft:torchflower", CROP = "minecraft:torchflower_crop", GLOW = "tel_torchflower:torchflower";
+const use = (h, player, event = "onUse") => h.itemComponents.get("tel_torchflower:kindler")[event]({ source: player });
 const at = (h, tick) => { h.system.currentTick = tick; };
 const msgKeys = player => player.bars.map(m => m[0]);
 
@@ -13,10 +13,10 @@ const msgKeys = player => player.bars.map(m => m[0]);
     assert.equal(item.description.identifier, KINDLER);
     assert.equal(item.components["minecraft:max_stack_size"], 1);
     assert.equal(item.components["minecraft:hand_equipped"], true);
-    assert.deepEqual(item.components["minecraft:cooldown"], { category: "torchlight:kindler", duration: 1.0 });
-    assert.ok("torchlight:kindler" in item.components && !("minecraft:durability" in item.components));
+    assert.deepEqual(item.components["minecraft:cooldown"], { category: "tel_torchflower:kindler", duration: 1.0 });
+    assert.ok("tel_torchflower:kindler" in item.components && !("minecraft:durability" in item.components));
     const h = await harness();
-    assert.deepEqual(Object.keys(h.itemComponents.get("torchlight:kindler")).sort(), ["onUse", "onUseOn"]);
+    assert.deepEqual(Object.keys(h.itemComponents.get("tel_torchflower:kindler")).sort(), ["onUse", "onUseOn"]);
     const recipe = JSON.parse(readFileSync(new URL("../torchlight_bp/recipes/torchflower_kindler.json", import.meta.url), "utf8"))["minecraft:recipe_shaped"];
     assert.deepEqual(recipe.pattern, ["F", "S"]); assert.deepEqual(recipe.tags, ["crafting_table"]);
     assert.deepEqual(recipe.unlock.map(u => u.item), [FLOWER, "minecraft:torchflower_seeds", KINDLER]);
@@ -34,7 +34,7 @@ console.log("PASS kindler definition: stack 1, cooldown, one component with onUs
     use(h, p); h.finishJob();
     assert.ok(lit.every(b => b.typeId === GLOW), "edge at squared distance 256 and inside are lit");
     assert.ok(dark.every(b => b.typeId === FLOWER), "box corners and flowers beyond 16 stay unlit");
-    assert.deepEqual(JSON.parse(h.props.get("torchlight:pending_crops")), [{ x: 0, y: 15, z: 2, d: "overworld" }], "only the crop inside the sphere is enrolled");
+    assert.deepEqual(JSON.parse(h.props.get("tel_torchflower:pending_crops")), [{ x: 0, y: 15, z: 2, d: "overworld" }], "only the crop inside the sphere is enrolled");
     assert.equal(farCrop.typeId, CROP);
     assert.deepEqual(p.bars, [["kindler.lit", inside.length]]);
     assert.ok(h.volumeCalls.every(c => c.to.x - c.from.x <= 15 && c.to.z - c.from.z <= 15), "16 x 16 tiles");
@@ -57,14 +57,14 @@ console.log("PASS sphere filter: edge at 16 included, box corners excluded, Y cl
     assert.equal(h.jobs.length, 2, "both sweeps run; nothing locks the second one out");
     h.finishInterleaved();
     assert.equal(h.counts.set, 30, "every flower is swapped exactly once");
-    assert.equal(JSON.parse(h.props.get("torchlight:pending_crops")).length, 5, "every crop is enrolled exactly once");
+    assert.equal(JSON.parse(h.props.get("tel_torchflower:pending_crops")).length, 5, "every crop is enrolled exactly once");
     const lit = [a, b].reduce((n, p) => n + p.bars.filter(m => m[0] === "kindler.lit").reduce((s, m) => s + m[1], 0), 0);
     assert.equal(lit, 30, "the two reports add up to the flowers, no flower is claimed twice");
     // crop enrollment race: no flowers, same crops, two sweeps
     const g = await harness(), c = g.makePlayer("c"), d = g.makePlayer("d");
     for (let i = 0; i < 5; i++) g.put(i, CROP, 0, 5);
     use(g, c); use(g, d); g.finishInterleaved();
-    assert.equal(JSON.parse(g.props.get("torchlight:pending_crops")).length, 5);
+    assert.equal(JSON.parse(g.props.get("tel_torchflower:pending_crops")).length, 5);
     const tracked = [c, d].flatMap(p => p.bars).filter(m => m[0] === "kindler.crops").reduce((s, m) => s + m[1], 0);
     assert.equal(tracked, 5, "newly tracked counts add up to the crops");
     // setup plus Kindler overlapping
@@ -76,7 +76,7 @@ console.log("PASS sphere filter: edge at 16 included, box corners excluded, Y cl
     // command sweep plus Kindler
     const k = await harness(), f = k.makePlayer("f");
     for (let i = 0; i < 20; i++) k.put(i, FLOWER, 0, 2);
-    k.fire("scriptEventReceive", { id: "torchlight:sweep", sourceEntity: f }); use(k, f);
+    k.fire("scriptEventReceive", { id: "tel_torchflower:sweep", sourceEntity: f }); use(k, f);
     k.finishInterleaved(); assert.equal(k.counts.set, 20);
     // the swap re-reads the block: a flower that changed after the column query is not touched
     const r = await harness(), g2 = r.makePlayer("g"), x = r.put(1, FLOWER), y = r.put(2, FLOWER);
@@ -105,7 +105,7 @@ console.log("PASS kindler budget: <= 1 getBlocks and <= 16 writes per step");
 
 // Gift: once per player, independent of the setup, dropped at the feet when the inventory is full.
 {
-    const h = await harness(); h.props.set("torchlight:migrated_v1", true);
+    const h = await harness(); h.props.set("tel_torchflower:migrated_v1", true);
     const a = h.makePlayer("a"), full = h.makePlayer("full", { slots: 0, at: { x: 5, y: 6, z: 7 } });
     h.fire("playerSpawn", { initialSpawn: false, player: a });
     assert.equal(a.items.length, 0, "a respawn is not a first spawn");
@@ -136,8 +136,8 @@ console.log("PASS gift: once per player, dropped when the inventory is full, ind
     for (let t = 121; t <= 219; t++) { at(h, t); use(h, a); }
     assert.equal(h.jobsStarted, 3 + 4, "held for 100 more ticks: one sweep per second");
     assert.equal(a.cooldowns.length, 6, "the hotbar cooldown starts with each accepted use (ticks 100, 120, 140, 160, 180, 200)");
-    assert.ok(a.cooldowns.every(c => c.category === "torchlight:kindler" && c.ticks === 20));
-    assert.deepEqual(a.swings, Array(6).fill("animation.torchlight.swing"), "one arm swing per accepted use, none for a debounced one");
+    assert.ok(a.cooldowns.every(c => c.category === "tel_torchflower:kindler" && c.ticks === 20));
+    assert.deepEqual(a.swings, Array(6).fill("animation.tel_torchflower.swing"), "one arm swing per accepted use, none for a debounced one");
     const swing = JSON.parse(readFileSync(new URL("../torchlight_rp/animations/swing.animation.json", import.meta.url), "utf8"));
     assert.ok(a.swings[0] in swing.animations, "the resource pack has the swing");
     // No component of the item swings on its own, so the scripted swing is the only one (bedrock-scripting arm-swing.md).
@@ -153,26 +153,26 @@ console.log("PASS debounce: one sweep per 20 ticks per player, both triggers sha
     const h = await harness(), p = h.makePlayer("a", { at: { x: 2, y: 3, z: 4 } });
     at(h, 1000); use(h, p); h.finishJob();
     assert.deepEqual(p.bars, [["kindler.empty"]]);
-    assert.equal(h.particles.length, 1); assert.equal(h.particles[0].id, "torchlight:kindler_ring", "default effect is the ring");
+    assert.equal(h.particles.length, 1); assert.equal(h.particles[0].id, "tel_torchflower:kindler_ring", "default effect is the ring");
     assert.equal(h.particles[0].vars.floats["variable.radius"], 16); assert.ok(h.particles[0].vars.floats["variable.duration"] > 0);
     assert.equal(h.sounds.length, 1); assert.equal(h.sounds[0].id, "chime.amethyst_block");
     // the pack setting is read on every use: sphere only for exactly true; absent, other types and a failing read give the ring
     const effect = async (setting) => {
         const e = await harness(), q = e.makePlayer("q");
-        if (setting !== undefined) e.packSettings["torchlight:kindler_sphere"] = setting;
+        if (setting !== undefined) e.packSettings["tel_torchflower:kindler_sphere"] = setting;
         use(e, q); e.finishJob(); return e.particles[0].id;
     };
-    assert.equal(await effect(false), "torchlight:kindler_ring"); assert.equal(await effect(true), "torchlight:kindler_sphere");
-    assert.equal(await effect(undefined), "torchlight:kindler_ring", "missing value");
-    for (const odd of ["sphere", "true", 1, null, "ring"]) assert.equal(await effect(odd), "torchlight:kindler_ring", `unknown value ${odd}`);
-    h.packSettings["torchlight:kindler_sphere"] = true; at(h, 1100); use(h, p); h.finishJob();
-    assert.equal(h.particles.at(-1).id, "torchlight:kindler_sphere", "changed setting applies on the next use");
-    h.packSettings["torchlight:kindler_sphere"] = false; at(h, 1200); use(h, p); h.finishJob();
-    assert.equal(h.particles.at(-1).id, "torchlight:kindler_ring");
+    assert.equal(await effect(false), "tel_torchflower:kindler_ring"); assert.equal(await effect(true), "tel_torchflower:kindler_sphere");
+    assert.equal(await effect(undefined), "tel_torchflower:kindler_ring", "missing value");
+    for (const odd of ["sphere", "true", 1, null, "ring"]) assert.equal(await effect(odd), "tel_torchflower:kindler_ring", `unknown value ${odd}`);
+    h.packSettings["tel_torchflower:kindler_sphere"] = true; at(h, 1100); use(h, p); h.finishJob();
+    assert.equal(h.particles.at(-1).id, "tel_torchflower:kindler_sphere", "changed setting applies on the next use");
+    h.packSettings["tel_torchflower:kindler_sphere"] = false; at(h, 1200); use(h, p); h.finishJob();
+    assert.equal(h.particles.at(-1).id, "tel_torchflower:kindler_ring");
     // the setting is declared in the BP manifest as a toggle, off by default (ring), with a localized text key
     const manifest = JSON.parse(readFileSync(new URL("../torchlight_bp/manifest.json", import.meta.url), "utf8"));
     assert.equal(manifest.format_version, 3);
-    assert.deepEqual(manifest.settings, [{ type: "toggle", text: "torchlight.settings.kindler_sphere", name: "torchlight:kindler_sphere", default: false }]);
+    assert.deepEqual(manifest.settings, [{ type: "toggle", text: "tel_torchflower.settings.kindler_sphere", name: "tel_torchflower:kindler_sphere", default: false }]);
     // no leftover developer switch
     const src = readFileSync(new URL("../torchlight_bp/scripts/main.js", import.meta.url), "utf8");
     assert.ok(!/kindler_effect|TEMPORARY/.test(src), "no temporary switch in main.js");
@@ -201,7 +201,7 @@ console.log("PASS kindler effects and messages: always play, pack setting, spark
     for (const pack of ["torchlight_bp", "torchlight_rp"]) for (const f of readdirSync(new URL(`../${pack}/texts/`, import.meta.url))) files.push(new URL(`../${pack}/texts/${f}`, import.meta.url));
     for (const f of files) assert.ok(!readFileSync(f, "utf8").includes("sweep.busy"), `${f.pathname} still has sweep.busy`);
     const h = await harness(), p = h.makePlayer("a"); h.put(1, FLOWER);
-    h.fire("scriptEventReceive", { id: "torchlight:sweep", sourceEntity: p }); h.fire("scriptEventReceive", { id: "torchlight:sweep", sourceEntity: p });
+    h.fire("scriptEventReceive", { id: "tel_torchflower:sweep", sourceEntity: p }); h.fire("scriptEventReceive", { id: "tel_torchflower:sweep", sourceEntity: p });
     assert.equal(h.jobs.length, 2, "a second command sweep starts while the first runs"); h.finishInterleaved();
     assert.ok(!h.messages.some(m => m[0] === "sweep.busy"));
 }

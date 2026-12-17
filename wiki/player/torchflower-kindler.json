@@ -1,6 +1,6 @@
 [
   {
-    "featureId": "torchlight:torchflower_kindler",
+    "featureId": "tel_torchflower:torchflower_kindler",
     "details": {
       "summary": "A hand-held tool that lights the unlit torchflowers around you, even behind glass and walls."
     },

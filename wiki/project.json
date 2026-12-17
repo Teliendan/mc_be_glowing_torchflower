@@ -13,47 +13,47 @@
   "coverage": [
     {
       "pattern": "torchlight_bp/scripts/main.js",
-      "featureId": "torchlight:torchflower"
+      "featureId": "tel_torchflower:torchflower"
     },
     {
       "pattern": "torchlight_bp/scripts/messages.js",
-      "featureId": "torchlight:torchflower"
+      "featureId": "tel_torchflower:torchflower"
     },
     {
       "pattern": "torchlight_bp/scripts/message_helper.js",
-      "featureId": "torchlight:torchflower"
+      "featureId": "tel_torchflower:torchflower"
     },
     {
       "pattern": "torchlight_bp/scripts/support.js",
-      "featureId": "torchlight:torchflower"
+      "featureId": "tel_torchflower:torchflower"
     },
     {
       "pattern": "torchlight_bp/scripts/support_neighbor.js",
-      "featureId": "torchlight:torchflower"
+      "featureId": "tel_torchflower:torchflower"
     }
   ],
   "ruleValues": [
     {
       "file": "torchlight_bp/scripts/main.js",
-      "id": "torchlight:torchflower_kindler/reach",
+      "id": "tel_torchflower:torchflower_kindler/reach",
       "constant": "KINDLER_RADIUS",
       "label": "Reach",
       "unit": "blocks",
-      "featureId": "torchlight:torchflower_kindler"
+      "featureId": "tel_torchflower:torchflower_kindler"
     }
   ],
   "displayNameExceptions": [
     {
-      "featureId": "torchlight:torchflower",
+      "featureId": "tel_torchflower:torchflower",
       "inGameName": "Torchflower",
       "reason": "Intentional: the glowing block keeps the vanilla Torchflower name in game so it reads as the same flower; the wiki names the feature after the mod, Glowing Torchflower."
     }
   ],
   "settingBindings": [
     {
-      "name": "torchlight:kindler_sphere",
-      "featureId": "torchlight:torchflower_kindler",
-      "behaviorId": "torchlight:torchflower_kindler/setting"
+      "name": "tel_torchflower:kindler_sphere",
+      "featureId": "tel_torchflower:torchflower_kindler",
+      "behaviorId": "tel_torchflower:torchflower_kindler/setting"
     }
   ]
 }

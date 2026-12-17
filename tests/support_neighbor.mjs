@@ -9,7 +9,7 @@ const { createTorchflowerSupport, FLOWER, SOILS } = await import(dataUrl(
 ));
 const definition = JSON.parse(readFileSync(new URL("../torchlight_bp/blocks/torchflower.json", import.meta.url)))
     ["minecraft:block"].components;
-const loot = JSON.parse(readFileSync(new URL("../torchlight_bp/loot_tables/blocks/torchflower.json", import.meta.url)));
+const loot = JSON.parse(readFileSync(new URL("../torchlight_bp/loot_tables/teliendan/glowing_torchflower/blocks/torchflower.json", import.meta.url)));
 const mainSource = script("main.js");
 
 function harness() {
@@ -55,13 +55,13 @@ test("native own pop, floor filter, neighbour direction and vanilla loot match t
     assert.deepEqual(new Set(definition["minecraft:placement_filter"].conditions[0].block_filter), SOILS);
     assert.equal(definition["minecraft:tick"], undefined, "flowers never schedule support polling");
     assert.deepEqual(definition["minecraft:neighbor_change"], { neighbor_directions: ["down"] });
-    assert.ok(definition["torchlight:support"]);
+    assert.ok(definition["tel_torchflower:support"]);
     assert.equal(loot.pools.length, 1); assert.equal(loot.pools[0].rolls, 1);
     assert.equal(loot.pools[0].entries.length, 1);
     assert.equal(loot.pools[0].entries[0].name, "minecraft:torchflower");
 });
 test("the component listens to neighbour changes only: no random tick, no piston event, no break hook", () => {
-    const registration = /registerCustomComponent\("torchlight:support", \{([\s\S]*?)\n    \}\);/.exec(mainSource);
+    const registration = /registerCustomComponent\("tel_torchflower:support", \{([\s\S]*?)\n    \}\);/.exec(mainSource);
     assert.ok(registration, "support component registration");
     assert.match(registration[1], /onNeighborChanged/);
     assert.match(registration[1], /onPlace/);

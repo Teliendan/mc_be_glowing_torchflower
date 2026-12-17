@@ -124,7 +124,7 @@
             }
           }
         },
-        "torchlight.settings.kindler_sphere": {
+        "tel_torchflower.settings.kindler_sphere": {
           "source": "Torchflower Kindler: show the reach as a sphere",
           "context": {
             "meaning": "Label of a world setting for the Torchflower Kindler item. On shows its use effect as a sphere of sparks that reveals the reach up and down; off shows a flat ring on the ground. Torchflower Kindler is the item name.",
@@ -183,7 +183,7 @@
     "torchlight_rp": {
       "kind": "resource",
       "entries": {
-        "tile.torchlight:torchflower.name": {
+        "tile.tel_torchflower:torchflower.name": {
           "source": "Torchflower",
           "context": {
             "meaning": "Name of the vanilla torchflower, preserved for its visually identical glowing replacement. Match Bedrock localization, which differs from Java in several locales.",
@@ -237,7 +237,7 @@
             }
           }
         },
-        "torchlight.message.sweep.start": {
+        "tel_torchflower.message.sweep.start": {
           "source": "§7Sweeping for existing torchflowers...",
           "context": {
             "meaning": "Manual conversion of already existing torchflowers near the player is starting.",
@@ -294,7 +294,7 @@
             }
           }
         },
-        "torchlight.message.setup.start": {
+        "tel_torchflower.message.setup.start": {
           "source": "§7Glowing Torchflower: first-time setup, converting existing torchflowers nearby...",
           "context": {
             "meaning": "One-time world migration after installation: existing nearby torchflowers become glowing custom blocks.",
@@ -351,7 +351,7 @@
             }
           }
         },
-        "torchlight.message.sweep.complete": {
+        "tel_torchflower.message.sweep.complete": {
           "source": "§aSweep complete. §fTorchflowers now glowing: %s.",
           "context": {
             "meaning": "Manual conversion completed; count is converted flowers. Use a count label to avoid count-dependent grammar.",
@@ -412,7 +412,7 @@
             }
           }
         },
-        "torchlight.message.sweep.empty": {
+        "tel_torchflower.message.sweep.empty": {
           "source": "§7Sweep complete: no existing torchflowers found nearby.",
           "context": {
             "meaning": "Manual scan completed without finding existing torchflowers nearby.",
@@ -467,7 +467,7 @@
             }
           }
         },
-        "torchlight.message.setup.complete": {
+        "tel_torchflower.message.setup.complete": {
           "source": "§aFirst-time setup complete. §fTorchflowers now glowing: %s.",
           "context": {
             "meaning": "One-time migration completed; count is converted flowers. Use a count label to avoid count-dependent grammar.",
@@ -528,7 +528,7 @@
             }
           }
         },
-        "torchlight.message.setup.empty": {
+        "tel_torchflower.message.setup.empty": {
           "source": "§7First-time setup complete: no existing torchflowers found nearby.",
           "context": {
             "meaning": "One-time migration completed without finding existing torchflowers nearby.",
@@ -691,7 +691,7 @@
             }
           }
         },
-        "torchlight.message.crops.tracked": {
+        "tel_torchflower.message.crops.tracked": {
           "source": "§7Growing torchflowers registered: %s. They will glow when mature.",
           "context": {
             "meaning": "A finite sweep or initial setup found growing native torchflower crops and registered their positions for automatic light conversion at maturity. No crop is advanced or harvested.",
@@ -754,7 +754,7 @@
             }
           }
         },
-        "item.torchlight:torchflower_kindler": {
+        "item.tel_torchflower:torchflower_kindler": {
           "source": "Torchflower Kindler",
           "context": {
             "meaning": "Name of a hand-held tool that lights unlit torchflowers within 16 blocks of the player, through glass and walls. Something that turns flowers on; not a lighter.",
@@ -811,7 +811,7 @@
             }
           }
         },
-        "torchlight.message.kindler.lit": {
+        "tel_torchflower.message.kindler.lit": {
           "source": "§aTorchflowers lit: %s.",
           "context": {
             "meaning": "The Kindler turned unlit torchflowers into glowing ones; the count is how many.",
@@ -874,7 +874,7 @@
             }
           }
         },
-        "torchlight.message.kindler.empty": {
+        "tel_torchflower.message.kindler.empty": {
           "source": "§7No unlit torchflowers nearby.",
           "context": {
             "meaning": "The Kindler found no unlit torchflower and no growing torchflower within its range.",
@@ -931,7 +931,7 @@
             }
           }
         },
-        "torchlight.message.kindler.crops": {
+        "tel_torchflower.message.kindler.crops": {
           "source": "§7Growing torchflowers that will glow when grown: %s.",
           "context": {
             "meaning": "The Kindler found no unlit flower but registered growing torchflower crops; each will glow when it matures.",

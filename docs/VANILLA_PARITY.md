@@ -1,30 +1,30 @@
 # Torchflower design and vanilla parity
 
-Folder `glowing_torchflower` (repo `mc_be_glowing_torchflower`; wiki and site id `glowing-torchflower`). Pack folders, namespace
-and the sweep command keep the old working name `torchlight`: never rename (saved worlds).
+Folder `glowing_torchflower` (repo `mc_be_glowing_torchflower`; wiki and site id `glowing-torchflower`). The pack folders
+keep the old working name `torchlight`. Namespace `tel_torchflower` (was `torchlight` up to 0.9.1; saved worlds: `tools/migrate_world.py`).
 
 ## Design
 - Vanilla `minecraft:torchflower` is hardcoded and cannot emit light, so the mature placed flower is swapped for
-  `torchlight:torchflower` (light 14). Item, loot (one vanilla torchflower), dye, stew, compost, sniffer and trade routes stay vanilla by identity.
+  `tel_torchflower:torchflower` (light 14). Item, loot (one vanilla torchflower), dye, stew, compost, sniffer and trade routes stay vanilla by identity.
 - The growing `minecraft:torchflower_crop` stays native (growth, bone meal, trampling). Mature vanilla flowers do not take bone meal, so no
   handler is added (the verifier exception in `torchlight_bp/verification_exceptions.json`; fact in `bedrock-block-families` `flora-crop-interactions.md`).
 - **Crop tracking:** player-planted crops are tracked by position (dynamic property, list kept in memory, written only on change) and checked
   every 20 ticks, only while the list is non-empty; each check reads at most 32 crops in rotation (tablet budget, owner), so 200 crops light up in
   up to ~7 s. No world scanning. Crops in never-loaded chunks stay in the list (`isChunkLoaded` skip, no block read).
 - **Sweeps:** one job function `sweepAround` for all: setup (box 48 wide, 24 up/down, once per world on first spawn, never again on update),
-  `/scriptevent torchlight:sweep` (32/16; needs cheats, developer and recovery tool only, in no player text) and the Kindler. A step is one
+  `/scriptevent tel_torchflower:sweep` (32/16; needs cheats, developer and recovery tool only, in no player text) and the Kindler. A step is one
   column query and at most 16 swaps. They also enroll growing crops. The setup flag is set only after the start message and job begin, so a failed
   message cannot skip setup.
 - **No sweep lock** (owner): writes are idempotent (the swap re-reads and swaps only a vanilla flower; enroll dedupes by position), so overlapping sweeps never double-swap.
-- **Torchflower Kindler** (`torchlight:torchflower_kindler`): the survival fix for unlit flowers. Use lights every unlit vanilla flower in a sphere of
+- **Torchflower Kindler** (`tel_torchflower:torchflower_kindler`): the survival fix for unlit flowers. Use lights every unlit vanilla flower in a sphere of
   radius 16 around the feet (through glass and walls) and enrolls crops; 20-tick debounce per player, cooldown 1 s, never used up, results on the action bar.
-  One gift per player on first spawn (`torchlight:kindler_given`; at the feet if the inventory is full). Recipe: torchflower above a stick, unlocked by a
+  One gift per player on first spawn (`tel_torchflower:kindler_given`; at the feet if the inventory is full). Recipe: torchflower above a stick, unlocked by a
   torchflower, its seeds or the Kindler (a script-given item fires the unlock). Use sound `chime.amethyst_block`.
-- **Effect setting:** BP manifest toggle `torchlight:kindler_sphere` (default off = ring; on = sphere, shows the vertical reach), read with
+- **Effect setting:** BP manifest toggle `tel_torchflower:kindler_sphere` (default off = ring; on = sphere, shows the vertical reach), read with
   `world.getPackSettings()` per use; any value but `true` gives the ring. A toggle, not a dropdown: the toggle form is the one seen in game. [in game]
-- **Arm swing:** every accepted use plays `animation.torchlight.swing` (also with no flower found); other players and F5 see it, the own first-person view does not (the item has no native swing component). Offline only.
+- **Arm swing:** every accepted use plays `animation.tel_torchflower.swing` (also with no flower found); other players and F5 see it, the own first-person view does not (the item has no native swing component). Offline only.
 - **Soils:** eleven, identical in the block `placement_filter` and `support.js` SOILS (`tests/flower_soils.mjs`); pale moss block is one (owner saw it hold vanilla flowers).
-- **Support and pistons:** block gets `minecraft:neighbor_change` `["down"]`; component `torchlight:support` = `onPlace` + `onNeighborChanged`, removal by
+- **Support and pistons:** block gets `minecraft:neighbor_change` `["down"]`; component `tel_torchflower:support` = `onPlace` + `onNeighborChanged`, removal by
   `setblock ... air destroy` (native loot). Support cell turning into `moving_block` or a piston head is a departure and removes the flower even if a valid soil replaces it. The
   logic is the shared `scripts/support_neighbor.js` (canonical copy `tools/shared/`, `.\mods sync-shared`); removals go through one deduplicated queue, at most 16 per step.
   Engine limit: 100 neighbour changes per chunk per tick, no fallback. [in game] clean log, piston pops once, sticky piston pull pops at once, hand/TNT/water/placement drop one flower.

@@ -1,7 +1,7 @@
 {
   "features": [
     {
-      "id": "torchlight:torchflower",
+      "id": "tel_torchflower:torchflower",
       "slug": "torchflower",
       "name": "Glowing Torchflower",
       "kind": "block",
@@ -10,11 +10,11 @@
         "minecraft:torchflower_crop"
       ],
       "nativeIds": [
-        "torchlight:torchflower"
+        "tel_torchflower:torchflower"
       ],
       "obtaining": [
         {
-          "id": "torchlight:torchflower/obtain",
+          "id": "tel_torchflower:torchflower/obtain",
           "kind": "gathering",
           "text": "Plant Torchflower Seeds, which a Sniffer digs up, on farmland: the grown flower glows. Any torchflower you place glows at once.",
           "related": []
@@ -45,23 +45,23 @@
       ]
     },
     {
-      "id": "torchlight:torchflower_kindler",
+      "id": "tel_torchflower:torchflower_kindler",
       "slug": "torchflower-kindler",
       "name": "Torchflower Kindler",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "torchlight:torchflower_kindler"
+        "tel_torchflower:torchflower_kindler"
       ],
       "obtaining": [
         {
-          "id": "torchlight:torchflower_kindler/obtain",
+          "id": "tel_torchflower:torchflower_kindler/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table: a Torchflower above a Stick.",
           "related": []
         },
         {
-          "id": "torchlight:torchflower_kindler/gift",
+          "id": "tel_torchflower:torchflower_kindler/gift",
           "kind": "gift",
           "text": "Every player gets one the first time they join a world with this add-on, including players who join later.",
           "related": []

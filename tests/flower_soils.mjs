@@ -13,7 +13,7 @@ for(const typeId of [...expected,'minecraft:stone','minecraft:sand']) {
   let removals=0;
   const soil={typeId};
   const dimension={id:'overworld',getBlock(p){return p.y===0?soil:flower;},runCommand(){removals++;}};
-  const flower={typeId:'torchlight:torchflower',dimension,location:{x:0,y:1,z:0}};
+  const flower={typeId:'tel_torchflower:torchflower',dimension,location:{x:0,y:1,z:0}};
   const service=createTorchflowerSupport({runJob(job){for(const _ of job);}});
   service.check(flower);
   assert.equal(removals,expected.includes(typeId)?0:1,`support result for ${typeId}`);

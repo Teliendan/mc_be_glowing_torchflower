@@ -6,7 +6,7 @@ let serial = 0;
 export async function harness(initial = []) {
     const callbacks = new Map(), subscribeOptions = new Map(), timers = new Map(), cells = new Map(), props = new Map(), jobs = [];
     const startupCallbacks = [], itemComponents = new Map(), packSettings = {};
-    props.set("torchlight:pending_crops", JSON.stringify(initial));
+    props.set("tel_torchflower:pending_crops", JSON.stringify(initial));
     let ready = false, writes = 0, nextTimer = 0, jobsStarted = 0;
     const events = new Proxy({}, { get: (_, name) => ({ subscribe(fn, options) {
         subscribeOptions.set(name, options);
@@ -75,7 +75,7 @@ export async function harness(initial = []) {
     };
     return { counts, timers, fire, callbacks, subscribeOptions, put, props, cells, jobs, volumeCalls, messages, player, makePlayer,
         particles, sounds, droppedItems, itemComponents, packSettings, system, get jobsStarted() { return jobsStarted; }, get writes() { return writes; },
-        sweep() { fire("scriptEventReceive",{id:"torchlight:sweep",sourceEntity:player}); },
+        sweep() { fire("scriptEventReceive",{id:"tel_torchflower:sweep",sourceEntity:player}); },
         stepJob() { if(jobs[0]?.next().done) jobs.shift(); },
         finishJob() { let steps=0; while(jobs.length) { assert.ok(++steps < 5000); this.stepJob(); } },
         // One step of every running job per round: sweeps that overlap in time.

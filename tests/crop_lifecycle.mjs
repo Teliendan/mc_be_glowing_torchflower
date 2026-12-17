@@ -12,7 +12,7 @@ import { harness } from "./harness.mjs";
     h.cells.clear(); h.check();
     assert.equal(h.timers.size,1,"unloaded crop remains pending");
     const mature=h.put(0,"minecraft:torchflower"); h.check();
-    assert.equal(mature.typeId,"torchlight:torchflower"); assert.equal(h.timers.size,0);
+    assert.equal(mature.typeId,"tel_torchflower:torchflower"); assert.equal(h.timers.size,0);
     h.fire("playerPlaceBlock",{block:h.put(1,"minecraft:torchflower_crop")});
     assert.equal(h.timers.size,1,"later placement restarts checker");
     h.put(1,"minecraft:air"); h.check(); assert.equal(h.timers.size,0,"destroyed last crop stops checker");
@@ -22,7 +22,7 @@ import { harness } from "./harness.mjs";
     assert.equal(h.timers.size,1,"persisted crops restart checker at worldLoad");
     h.check(); assert.equal(h.timers.size,1);
     h.put(7,"minecraft:torchflower"); h.check(); assert.equal(h.timers.size,0);
-    assert.deepEqual(JSON.parse(h.props.get("torchlight:pending_crops")),[]);
+    assert.deepEqual(JSON.parse(h.props.get("tel_torchflower:pending_crops")),[]);
 }
 console.log("PASS production crop timer: idle, deduplication, maturity, unloaded retention and restart");
 
@@ -32,7 +32,7 @@ console.log("PASS production crop timer: idle, deduplication, maturity, unloaded
     h.put(1,"minecraft:wheat");
     h.sweep(); h.finishJob();
     assert.equal(h.timers.size,1,"manual sweep enrolls native growing crops without a player placement");
-    assert.deepEqual(JSON.parse(h.props.get("torchlight:pending_crops")),[{x:0,y:0,z:0,d:"overworld"}]);
+    assert.deepEqual(JSON.parse(h.props.get("tel_torchflower:pending_crops")),[{x:0,y:0,z:0,d:"overworld"}]);
     assert.ok(h.messages.some(m=>m[0]==="crops.tracked" && m[1]===1));
     assert.ok(!h.messages.some(m=>m[0]==="sweep.empty"),"finding crops must not report an empty sweep");
     const writes=h.writes;
@@ -40,7 +40,7 @@ console.log("PASS production crop timer: idle, deduplication, maturity, unloaded
     h.sweep(); h.finishJob(); assert.equal(h.writes,writes,"repeat sweep deduplicates growing crops");
     assert.ok(!h.messages.some(m=>m[0]==="crops.tracked"),"repeat sweep reports only newly tracked crops");
     crop.typeId="minecraft:torchflower"; h.check();
-    assert.equal(crop.typeId,"torchlight:torchflower"); assert.equal(h.timers.size,0);
+    assert.equal(crop.typeId,"tel_torchflower:torchflower"); assert.equal(h.timers.size,0);
     assert.equal(h.cells.get("1,0,0").typeId,"minecraft:wheat","other crops remain native and untracked");
     const first=h.volumeCalls[0];
     assert.deepEqual(first.filter,{includeTypes:["minecraft:torchflower","minecraft:torchflower_crop"]});
@@ -50,7 +50,7 @@ console.log("PASS production crop timer: idle, deduplication, maturity, unloaded
 {
     const h=await harness(); h.put(0,"minecraft:torchflower"); const far=h.put(500,"minecraft:torchflower");
     h.sweep(); h.finishJob();
-    assert.equal(h.cells.get("0,0,0").typeId,"torchlight:torchflower","flower in range is converted");
+    assert.equal(h.cells.get("0,0,0").typeId,"tel_torchflower:torchflower","flower in range is converted");
     assert.equal(far.typeId,"minecraft:torchflower","flower outside the sweep radius is untouched");
     assert.ok(h.messages.some(m=>m[0]==="sweep.complete" && m[1]===1));
 }
@@ -58,7 +58,7 @@ console.log("PASS production crop timer: idle, deduplication, maturity, unloaded
     const h=await harness(); h.put(0,"minecraft:torchflower_crop");
     const spawned=h.makePlayer("p1");
     h.fire("playerSpawn",{initialSpawn:true,player:spawned}); h.finishJob();
-    assert.equal(h.props.get("torchlight:migrated_v1"),true);
+    assert.equal(h.props.get("tel_torchflower:migrated_v1"),true);
     assert.equal(h.timers.size,1,"one-time migration enrolls immature pre-existing crops");
     h.fire("playerSpawn",{initialSpawn:true,player:h.makePlayer("p2")}); assert.equal(h.jobs.length,0);
     h.put(0,"minecraft:torchflower"); h.check(); assert.equal(h.timers.size,0);
@@ -94,8 +94,8 @@ console.log("PASS native crop discovery: manual/migration enrollment, deduplicat
         for (let x = 0; x < N; x++) h2.put(x, "minecraft:torchflower_crop");
         h2.cells.get("499,0,0").typeId = "minecraft:torchflower";
         for (let i = 0; i < Math.ceil(N / 32); i++) h2.check();
-        assert.equal(h2.cells.get("499,0,0").typeId, "torchlight:torchflower", "rotation reaches the last crop within ceil(N/32) calls");
-        assert.equal(JSON.parse(h2.props.get("torchlight:pending_crops")).length, N - 1, "matured crop leaves the list");
+        assert.equal(h2.cells.get("499,0,0").typeId, "tel_torchflower:torchflower", "rotation reaches the last crop within ceil(N/32) calls");
+        assert.equal(JSON.parse(h2.props.get("tel_torchflower:pending_crops")).length, N - 1, "matured crop leaves the list");
         assert.equal(h2.timers.size, 1);
     } finally { JSON.parse = parse; }
 }
@@ -105,9 +105,9 @@ console.log("PASS native crop discovery: manual/migration enrollment, deduplicat
     const h = await harness(initial);
     h.put(99, "minecraft:torchflower"); // only the last one is loaded
     for (let i = 0; i < 4; i++) h.check();
-    assert.equal(h.cells.get("99,0,0").typeId, "torchlight:torchflower");
+    assert.equal(h.cells.get("99,0,0").typeId, "tel_torchflower:torchflower");
     assert.equal(h.counts.getBlock, 1, "unloaded crops are never read");
-    assert.equal(JSON.parse(h.props.get("torchlight:pending_crops")).length, 99, "unloaded crops stay tracked");
+    assert.equal(JSON.parse(h.props.get("tel_torchflower:pending_crops")).length, 99, "unloaded crops stay tracked");
     assert.equal(h.timers.size, 1);
 }
 {
@@ -117,8 +117,8 @@ console.log("PASS native crop discovery: manual/migration enrollment, deduplicat
     for (let x = 0; x < 100; x++) h.put(x, x < 10 ? "minecraft:air" : "minecraft:torchflower_crop");
     h.cells.get("95,0,0").typeId = "minecraft:torchflower";
     for (let i = 0; i < 4; i++) h.check();
-    assert.equal(h.cells.get("95,0,0").typeId, "torchlight:torchflower");
-    assert.equal(JSON.parse(h.props.get("torchlight:pending_crops")).length, 89);
+    assert.equal(h.cells.get("95,0,0").typeId, "tel_torchflower:torchflower");
+    assert.equal(JSON.parse(h.props.get("tel_torchflower:pending_crops")).length, 89);
 }
 console.log("PASS crop checker budget: <= 32 reads per call, no parse, write on change, fair rotation");
 

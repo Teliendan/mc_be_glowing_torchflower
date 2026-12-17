@@ -39,8 +39,8 @@
     "settings": [
         {
             "type": "toggle",
-            "text": "torchlight.settings.kindler_sphere",
-            "name": "torchlight:kindler_sphere",
+            "text": "tel_torchflower.settings.kindler_sphere",
+            "name": "tel_torchflower:kindler_sphere",
             "default": false
         }
     ]
