@@ -2,14 +2,14 @@
   {
     "id": "tel_torchflower:torchflower/icon",
     "featureId": "tel_torchflower:torchflower",
-    "source": "torchlight_rp/textures/teliendan/glowing_torchflower/blocks/torchflower.png",
+    "source": "torchlight_rp/textures/tel/torchflower/blocks/torchflower.png",
     "kind": "item",
     "alt": "Glowing Torchflower"
   },
   {
     "id": "tel_torchflower:torchflower_kindler/icon",
     "featureId": "tel_torchflower:torchflower_kindler",
-    "source": "torchlight_rp/textures/teliendan/glowing_torchflower/items/torchflower_kindler.png",
+    "source": "torchlight_rp/textures/tel/torchflower/items/torchflower_kindler.png",
     "kind": "item",
     "alt": "Torchflower Kindler"
   }

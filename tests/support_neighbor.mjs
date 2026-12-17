@@ -9,7 +9,7 @@ const { createTorchflowerSupport, FLOWER, SOILS } = await import(dataUrl(
 ));
 const definition = JSON.parse(readFileSync(new URL("../torchlight_bp/blocks/torchflower.json", import.meta.url)))
     ["minecraft:block"].components;
-const loot = JSON.parse(readFileSync(new URL("../torchlight_bp/loot_tables/teliendan/glowing_torchflower/blocks/torchflower.json", import.meta.url)));
+const loot = JSON.parse(readFileSync(new URL("../torchlight_bp/loot_tables/tel/torchflower/blocks/torchflower.json", import.meta.url)));
 const mainSource = script("main.js");
 
 function harness() {

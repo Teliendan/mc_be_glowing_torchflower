@@ -83,7 +83,7 @@
         "sha256": "b4447cfc7f1d420ffa2b4da91c4b779fac8acf69754cbbe070ec84608c1bcb71"
       },
       {
-        "path": "torchlight_bp/loot_tables/teliendan/glowing_torchflower/blocks/torchflower.json",
+        "path": "torchlight_bp/loot_tables/tel/torchflower/blocks/torchflower.json",
         "sha256": "168617623370d5e0e5d889900ea541e45105895628aad60b7b308d25f9cfa35e"
       }
     ]

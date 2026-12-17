@@ -3,7 +3,7 @@
     "texture_name": "atlas.items",
     "texture_data": {
         "tel_torchflower:torchflower_kindler": {
-            "textures": "textures/teliendan/glowing_torchflower/items/torchflower_kindler"
+            "textures": "textures/tel/torchflower/items/torchflower_kindler"
         }
     }
 }

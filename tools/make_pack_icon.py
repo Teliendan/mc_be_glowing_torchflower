@@ -29,7 +29,7 @@ def build():
     geo = json.loads((RP / 'models/blocks/torchflower.geo.json').read_text(encoding='utf-8'))['minecraft:geometry'][0]
     block = json.loads((MOD / 'torchlight_bp/blocks/torchflower.json').read_text(encoding='utf-8'))
     material = block['minecraft:block']['components']['minecraft:material_instances']['*']
-    texture = Image.open(RP / 'textures/teliendan/glowing_torchflower/blocks/torchflower.png').convert('RGBA')
+    texture = Image.open(RP / 'textures/tel/torchflower/blocks/torchflower.png').convert('RGBA')
     quads = pi.geometry_faces(geo, {'*': {'asset': 'torchflower', 'renderMethod': material['render_method'],
                                           'faceDimming': material.get('face_dimming', True)}},
                               {'torchflower': texture})

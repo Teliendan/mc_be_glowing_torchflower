@@ -71,7 +71,7 @@
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 0
       },
-      "minecraft:loot": "loot_tables/teliendan/glowing_torchflower/blocks/torchflower.json",
+      "minecraft:loot": "loot_tables/tel/torchflower/blocks/torchflower.json",
       "minecraft:movable": {
         "movement_type": "popped"
       },

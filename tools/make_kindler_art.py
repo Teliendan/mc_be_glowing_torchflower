@@ -14,7 +14,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[3]
 VANILLA = ROOT / "reference/vanilla/current/resource_packs/vanilla/textures"
 MOD = ROOT / "mods/glowing_torchflower"
-FLOWER = MOD / "torchlight_rp/textures/teliendan/glowing_torchflower/blocks/torchflower.png"   # a copy of the vanilla sprite
+FLOWER = MOD / "torchlight_rp/textures/tel/torchflower/blocks/torchflower.png"   # a copy of the vanilla sprite
 STICK = VANILLA / "items/stick.png"
 
 BLOOM_BOX = (6, 0, 10, 9)    # x0, y0, x1, y1 (exclusive): the flame-coloured petals of the torchflower sprite
@@ -60,8 +60,8 @@ def spark():
 def main():
     out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else None
     targets = {
-        "textures/teliendan/glowing_torchflower/items/torchflower_kindler.png": icon(),
-        "textures/teliendan/glowing_torchflower/particle/kindler_spark.png": spark(),
+        "textures/tel/torchflower/items/torchflower_kindler.png": icon(),
+        "textures/tel/torchflower/particle/kindler_spark.png": spark(),
     }
     for rel, img in targets.items():
         path = (out or MOD / "torchlight_rp") / rel

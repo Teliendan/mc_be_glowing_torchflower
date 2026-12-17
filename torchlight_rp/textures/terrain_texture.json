@@ -5,7 +5,7 @@
     "num_mip_levels": 4,
     "texture_data": {
         "tel_torchflower:torchflower": {
-            "textures": "textures/teliendan/glowing_torchflower/blocks/torchflower"
+            "textures": "textures/tel/torchflower/blocks/torchflower"
         }
     }
 }

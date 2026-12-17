@@ -22,7 +22,7 @@ import sys
 
 VANILLA_ROOT = r"C:\mcmods\reference\vanilla\current\resource_packs"
 REL = os.path.join("textures", "blocks", "torchflower.png")
-DEST = os.path.join(MOD, "torchlight_rp", "textures", "teliendan", "glowing_torchflower", "blocks", "torchflower.png")  # never the vanilla path: that would replace the vanilla flower
+DEST = os.path.join(MOD, "torchlight_rp", "textures", "tel", "torchflower", "blocks", "torchflower.png")  # never the vanilla path: that would replace the vanilla flower
 
 
 def pack_sort_key(name):
