@@ -1,7 +1,7 @@
 """Build pack_icon.png for both Glowing Torchflower packs in the workspace house style (tools/render/pack_icon.py;
 spec: .claude/skills/bedrock-art/references/pack-icons.md).
 
-The subject is the shipped block: geometry.tel_torchflower.torchflower (two crossed 16x16 planes) with the shipped torchflower texture,
+The subject is the shipped block: geometry.tel_torchflower.torchflower (two crossed diagonal planes, one face each) with the shipped torchflower texture,
 drawn through the shared orthographic camera, turned so both planes show. Its material has face_dimming false, so the
 planes are not shaded by direction, as in game. The flame's warm halo stands for the block's light level 14.
 

@@ -1,7 +1,8 @@
 """Build torchlight_rp's block texture from the vanilla torchflower sprite.
 
 The pack's geometry (geometry.tel_torchflower.torchflower) is the standard crossed-plane flower:
-two 16x16 quads at +/-45 degrees, both mapped uv [0,0] on a 16x16 texture. So the
+two quads at +/-45 degrees spanning the block corner to corner, each one face
+mapped uv [0,0] size 16x16. So the
 texture has to be exactly the 16x16 vanilla sprite -- no upscaling, no generated
 art, or the plant renders blurred or misaligned.
 
