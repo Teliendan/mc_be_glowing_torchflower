@@ -6,23 +6,23 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "de01a4e643436ea2ad415e371ae3c028834749ec0fcd9fc17ae67dbf9f60d0d1"
+        "sha256": "f7b722a91df8d92e489bb374aa74a6eb09396447cb49d82d5a4224a94e1ebe26"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
+        "sha256": "1d0df37a3ea52e31c6785a0e35822341b4cd2e7942fe5422ba0902b11e66210d"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
-        "sha256": "84c8f59c89431e912f075d3f5e57a5d4c159dc99e5516f1a80cabb5e6940872c"
+        "sha256": "ed40c90d8aff95ef5602cd99f9f23d72497a590d48740e8b54ba1d9d9b5561ba"
       },
       {
         "path": "torchlight_bp/scripts/support.js",
-        "sha256": "ef1de940f0390be13fc6776e44f0b330c8f5d3e19929b3ca6e431db06f7a44d0"
+        "sha256": "8dd96614007a9eed0124a5a9597f74c217727707ab3aea7af4dd504a7d251426"
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
@@ -37,23 +37,23 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "de01a4e643436ea2ad415e371ae3c028834749ec0fcd9fc17ae67dbf9f60d0d1"
+        "sha256": "f7b722a91df8d92e489bb374aa74a6eb09396447cb49d82d5a4224a94e1ebe26"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
+        "sha256": "1d0df37a3ea52e31c6785a0e35822341b4cd2e7942fe5422ba0902b11e66210d"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
-        "sha256": "84c8f59c89431e912f075d3f5e57a5d4c159dc99e5516f1a80cabb5e6940872c"
+        "sha256": "ed40c90d8aff95ef5602cd99f9f23d72497a590d48740e8b54ba1d9d9b5561ba"
       },
       {
         "path": "torchlight_bp/scripts/support.js",
-        "sha256": "ef1de940f0390be13fc6776e44f0b330c8f5d3e19929b3ca6e431db06f7a44d0"
+        "sha256": "8dd96614007a9eed0124a5a9597f74c217727707ab3aea7af4dd504a7d251426"
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
@@ -68,23 +68,23 @@
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
-        "sha256": "de01a4e643436ea2ad415e371ae3c028834749ec0fcd9fc17ae67dbf9f60d0d1"
+        "sha256": "f7b722a91df8d92e489bb374aa74a6eb09396447cb49d82d5a4224a94e1ebe26"
       },
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
+        "sha256": "1d0df37a3ea52e31c6785a0e35822341b4cd2e7942fe5422ba0902b11e66210d"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
-        "sha256": "84c8f59c89431e912f075d3f5e57a5d4c159dc99e5516f1a80cabb5e6940872c"
+        "sha256": "ed40c90d8aff95ef5602cd99f9f23d72497a590d48740e8b54ba1d9d9b5561ba"
       },
       {
         "path": "torchlight_bp/scripts/support.js",
-        "sha256": "ef1de940f0390be13fc6776e44f0b330c8f5d3e19929b3ca6e431db06f7a44d0"
+        "sha256": "8dd96614007a9eed0124a5a9597f74c217727707ab3aea7af4dd504a7d251426"
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
@@ -99,7 +99,7 @@
     "evidence": [
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       }
     ]
   }

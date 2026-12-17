@@ -6,19 +6,19 @@
     "evidence": [
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
+        "sha256": "1d0df37a3ea52e31c6785a0e35822341b4cd2e7942fe5422ba0902b11e66210d"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
-        "sha256": "84c8f59c89431e912f075d3f5e57a5d4c159dc99e5516f1a80cabb5e6940872c"
+        "sha256": "ed40c90d8aff95ef5602cd99f9f23d72497a590d48740e8b54ba1d9d9b5561ba"
       },
       {
         "path": "torchlight_bp/scripts/support.js",
-        "sha256": "ef1de940f0390be13fc6776e44f0b330c8f5d3e19929b3ca6e431db06f7a44d0"
+        "sha256": "8dd96614007a9eed0124a5a9597f74c217727707ab3aea7af4dd504a7d251426"
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
@@ -26,7 +26,7 @@
       },
       {
         "path": "torchlight_rp/local_lighting/local_lighting.json",
-        "sha256": "cee3ed95afb5ecac8ed0d85ef0b1cc4e504a55c595525051c360845c63ce7707"
+        "sha256": "7f845c509300bbac50790df140036b78adcbef11204546ff38e8c873c76bf90e"
       }
     ]
   },
@@ -37,19 +37,19 @@
     "evidence": [
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
+        "sha256": "1d0df37a3ea52e31c6785a0e35822341b4cd2e7942fe5422ba0902b11e66210d"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
-        "sha256": "84c8f59c89431e912f075d3f5e57a5d4c159dc99e5516f1a80cabb5e6940872c"
+        "sha256": "ed40c90d8aff95ef5602cd99f9f23d72497a590d48740e8b54ba1d9d9b5561ba"
       },
       {
         "path": "torchlight_bp/scripts/support.js",
-        "sha256": "ef1de940f0390be13fc6776e44f0b330c8f5d3e19929b3ca6e431db06f7a44d0"
+        "sha256": "8dd96614007a9eed0124a5a9597f74c217727707ab3aea7af4dd504a7d251426"
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
@@ -64,19 +64,19 @@
     "evidence": [
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
+        "sha256": "1d0df37a3ea52e31c6785a0e35822341b4cd2e7942fe5422ba0902b11e66210d"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
-        "sha256": "84c8f59c89431e912f075d3f5e57a5d4c159dc99e5516f1a80cabb5e6940872c"
+        "sha256": "ed40c90d8aff95ef5602cd99f9f23d72497a590d48740e8b54ba1d9d9b5561ba"
       },
       {
         "path": "torchlight_bp/scripts/support.js",
-        "sha256": "ef1de940f0390be13fc6776e44f0b330c8f5d3e19929b3ca6e431db06f7a44d0"
+        "sha256": "8dd96614007a9eed0124a5a9597f74c217727707ab3aea7af4dd504a7d251426"
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
@@ -95,19 +95,19 @@
     "evidence": [
       {
         "path": "torchlight_bp/blocks/torchflower.json",
-        "sha256": "55eefa81e05ff5b676194cb26579c9ce5004b74b304c4647f4fba98019c39d02"
+        "sha256": "1d0df37a3ea52e31c6785a0e35822341b4cd2e7942fe5422ba0902b11e66210d"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       },
       {
         "path": "torchlight_bp/scripts/messages.js",
-        "sha256": "84c8f59c89431e912f075d3f5e57a5d4c159dc99e5516f1a80cabb5e6940872c"
+        "sha256": "ed40c90d8aff95ef5602cd99f9f23d72497a590d48740e8b54ba1d9d9b5561ba"
       },
       {
         "path": "torchlight_bp/scripts/support.js",
-        "sha256": "ef1de940f0390be13fc6776e44f0b330c8f5d3e19929b3ca6e431db06f7a44d0"
+        "sha256": "8dd96614007a9eed0124a5a9597f74c217727707ab3aea7af4dd504a7d251426"
       },
       {
         "path": "torchlight_bp/scripts/support_neighbor.js",
@@ -122,11 +122,11 @@
     "evidence": [
       {
         "path": "torchlight_bp/items/torchflower_kindler.json",
-        "sha256": "f6c50fb18a9610f8ec464a7dc2f2275bd5d537fec50e63be075c97dac2fc5c3c"
+        "sha256": "330eca3bbd3d68667afef2579a85dcbbcfa7776b1c936987d0c3d81d36ff3d34"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       }
     ]
   },
@@ -137,11 +137,11 @@
     "evidence": [
       {
         "path": "torchlight_bp/manifest.json",
-        "sha256": "e7cd6c65fa139233f4a84f6f00ce421c53223d9c4f2c320c919f002e75ff0bd3"
+        "sha256": "e8667d21daaf48f0367b86b83e415eafff7c31da2f410b49da8672ca5b7e9477"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       }
     ]
   }

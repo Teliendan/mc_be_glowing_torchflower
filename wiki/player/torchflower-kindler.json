@@ -7,11 +7,11 @@
     "evidence": [
       {
         "path": "torchlight_bp/items/torchflower_kindler.json",
-        "sha256": "f6c50fb18a9610f8ec464a7dc2f2275bd5d537fec50e63be075c97dac2fc5c3c"
+        "sha256": "330eca3bbd3d68667afef2579a85dcbbcfa7776b1c936987d0c3d81d36ff3d34"
       },
       {
         "path": "torchlight_bp/scripts/main.js",
-        "sha256": "7bcd88ba6f3f207b06551d42e277fdc3f5927d8cb73fe4d130f9639a7204e145"
+        "sha256": "7c54500ea0a72d9b4b9ea3d908fd0819ad07c924f675446a3c7cc201d5ee87f3"
       }
     ]
   }
