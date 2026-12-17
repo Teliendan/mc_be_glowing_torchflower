@@ -2,7 +2,7 @@
 
 Torchflowers glow as bright as a torch. Otherwise the flower stays close to vanilla. Their light level is 14, as if the bloom were a real flame.
 
-> **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
+> **Status: Released.** Version 1.0, safe to play in your worlds. Download: [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
 
 **Project page:** [teliendan.com](https://teliendan.com/mods/glowing-torchflower/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [the flower and the Kindler in detail](https://teliendan.com/wiki/glowing-torchflower/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
 
@@ -22,6 +22,8 @@ Torchflowers glow as bright as a torch. Otherwise the flower stays close to vani
 1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_glowing_torchflower/releases).
 2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports both packs.
 3. In the world settings, turn on the Glowing Torchflower **behavior pack** (its resource pack comes with it). New and existing worlds both work.
+
+**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
